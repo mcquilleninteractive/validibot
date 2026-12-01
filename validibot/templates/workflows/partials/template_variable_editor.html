@@ -38,54 +38,36 @@ Context:
         <div class="row g-3">
           {# Label (description) #}
           <div class="col-12">
-            <label class="form-label" for="{{ var.description.id_for_label }}">
-              {% trans "Label" %}
-            </label>
+            <label class="form-label" for="{{ var.description.id_for_label }}">{% trans "Label" %}</label>
             {{ var.description }}
-            <div class="form-text">
-              {% trans "Human-readable label shown to submitters." %}
-            </div>
+            <div class="form-text">{% trans "Human-readable label shown to submitters." %}</div>
           </div>
           {# Default value + Units #}
           <div class="col-sm-6">
-            <label class="form-label" for="{{ var.default.id_for_label }}">
-              {% trans "Default value" %}
-            </label>
+            <label class="form-label" for="{{ var.default.id_for_label }}">{% trans "Default value" %}</label>
             {{ var.default }}
-            <div class="form-text">
-              {% trans "Leave empty to make this variable required." %}
-            </div>
+            <div class="form-text">{% trans "Leave empty to make this variable required." %}</div>
           </div>
           <div class="col-sm-6">
-            <label class="form-label" for="{{ var.units.id_for_label }}">
-              {% trans "Units" %}
-            </label>
+            <label class="form-label" for="{{ var.units.id_for_label }}">{% trans "Units" %}</label>
             {{ var.units }}
-            <div class="form-text">
-              {% trans "Informational only." %}
-            </div>
+            <div class="form-text">{% trans "Informational only." %}</div>
           </div>
           {# Variable type radio buttons #}
           <div class="col-12">
-            <label class="form-label d-block">
-              {% trans "Type" %}
-            </label>
+            <label class="form-label d-block">{% trans "Type" %}</label>
             <div class="d-flex gap-3">
               {% for radio in var.variable_type %}
                 <div class="form-check">
                   {{ radio.tag }}
-                  <label class="form-check-label" for="{{ radio.id_for_label }}">
-                    {{ radio.choice_label }}
-                  </label>
+                  <label class="form-check-label" for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label>
                 </div>
               {% endfor %}
             </div>
           </div>
           {# -- Number constraints (shown when type=number) -- #}
           <div class="col-sm-6 tplvar-number-fields">
-            <label class="form-label" for="{{ var.min_value.id_for_label }}">
-              {% trans "Min value" %}
-            </label>
+            <label class="form-label" for="{{ var.min_value.id_for_label }}">{% trans "Min value" %}</label>
             {{ var.min_value }}
             <div class="form-check mt-1">
               {{ var.min_exclusive }}
@@ -96,9 +78,7 @@ Context:
             </div>
           </div>
           <div class="col-sm-6 tplvar-number-fields">
-            <label class="form-label" for="{{ var.max_value.id_for_label }}">
-              {% trans "Max value" %}
-            </label>
+            <label class="form-label" for="{{ var.max_value.id_for_label }}">{% trans "Max value" %}</label>
             {{ var.max_value }}
             <div class="form-check mt-1">
               {{ var.max_exclusive }}
@@ -110,13 +90,9 @@ Context:
           </div>
           {# -- Choice values (shown when type=choice) -- #}
           <div class="col-12 tplvar-choice-fields">
-            <label class="form-label" for="{{ var.choices.id_for_label }}">
-              {% trans "Allowed values" %}
-            </label>
+            <label class="form-label" for="{{ var.choices.id_for_label }}">{% trans "Allowed values" %}</label>
             {{ var.choices }}
-            <div class="form-text">
-              {% trans "Enter one allowed value per line. Values are case-sensitive." %}
-            </div>
+            <div class="form-text">{% trans "Enter one allowed value per line. Values are case-sensitive." %}</div>
           </div>
         </div>
       </div>

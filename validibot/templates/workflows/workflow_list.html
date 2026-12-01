@@ -10,7 +10,7 @@
 {% endblock left_sidebar %}
 {% block app_content %}
   <div id="workflow-list" class="container-fluid d-flex flex-column h-100">
-    <div class="app-content-header-bar row ">
+    <div class="app-content-header-bar row">
       <!-- Title -->
       <div class="app-content-header col-12 col-lg-4 d-flex flex-row align-items-center mb-2 mb-lg-0">
         <div class="d-flex flex-column gap-2">
@@ -25,9 +25,7 @@
       <!-- Search -->
       <div class="app-content-header-search col-12 col-lg-5 d-flex flex-row align-items-center mb-2 mb-lg-0">
         <form method="get" class="d-flex align-items-center gap-2 w-100">
-          <label class="visually-hidden" for="workflow-search">
-            {% trans "Search workflows" %}
-          </label>
+          <label class="visually-hidden" for="workflow-search">{% trans "Search workflows" %}</label>
           <div class="input-group">
             <input id="workflow-search"
                    type="search"
@@ -35,9 +33,7 @@
                    value="{{ search_query }}"
                    class="form-control"
                    placeholder="{% trans 'Search workflows' %}" />
-            <button type="submit" class="btn btn-light">
-              {% trans "Search" %}
-            </button>
+            <button type="submit" class="btn btn-light">{% trans "Search" %}</button>
           </div>
           {% if search_query %}
             <a class="btn btn-link text-decoration-none flex-shrink-0"
@@ -127,7 +123,7 @@
       </div>
     </div>
     {% if workflows %}
-      {% if current_layout == 'table' %}
+      {% if current_layout == "table" %}
         {% include "workflows/partials/components/workflow_list_table.html" %}
       {% else %}
         {% include "workflows/partials/components/workflow_list_grid.html" %}
@@ -136,12 +132,8 @@
       <div class="row">
         <div class="col-12 d-flex flex-row justify-content-center align-items-center h-100">
           <div class="text-center p-5 border rounded bg-body-tertiary mt-5">
-            <h2 class="h5">
-              {% trans "No workflows yet" %}
-            </h2>
-            <p class="text-muted">
-              {% trans "Get started by creating your first workflow." %}
-            </p>
+            <h2 class="h5">{% trans "No workflows yet" %}</h2>
+            <p class="text-muted">{% trans "Get started by creating your first workflow." %}</p>
             <a class="btn btn-secondary" href="{{ create_url }}">
               <i class="bi-plus-lg me-1"></i>
               {% trans "Create a workflow" %}

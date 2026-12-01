@@ -13,12 +13,8 @@
     {% else %}
       <div class="d-flex flex-column justify-content-center align-items-center text-center py-5">
         <i class="bi bi-people text-muted display-5 mb-3"></i>
-        <p class="mb-1 fw-semibold">
-          No user activity in {{ time_range.label|lower }}
-        </p>
-        <p class="text-muted small mb-0">
-          Encourage users to run validations or interact with workflows.
-        </p>
+        <p class="mb-1 fw-semibold">No user activity in {{ time_range.label|lower }}</p>
+        <p class="text-muted small mb-0">Encourage users to run validations or interact with workflows.</p>
       </div>
     {% endif %}
   {% endwith %}

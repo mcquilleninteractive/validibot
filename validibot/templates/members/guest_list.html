@@ -58,9 +58,7 @@
                   <div class="list-group-item">
                     <div class="d-flex justify-content-between align-items-start">
                       <div>
-                        <div class="fw-medium">
-                          {{ guest.user.email }}
-                        </div>
+                        <div class="fw-medium">{{ guest.user.email }}</div>
                         {% if guest.user.name %}
                           <small class="text-muted">{{ guest.user.name }}</small>
                         {% endif %}
@@ -134,7 +132,7 @@
                         {% endif %}
                       </div>
                       <small class="text-muted">
-                        {% if invite.scope == 'ALL' %}
+                        {% if invite.scope == "ALL" %}
                           {% trans "All workflows" %}
                         {% else %}
                           {{ invite.workflows.count }} {% trans "selected workflow" %}
@@ -166,9 +164,7 @@
                 {% endfor %}
               </div>
             {% else %}
-              <p class="text-muted mb-0">
-                {% trans "No pending invitations." %}
-              </p>
+              <p class="text-muted mb-0">{% trans "No pending invitations." %}</p>
             {% endif %}
           </div>
         </div>
@@ -183,8 +179,7 @@
        tabindex="-1"
        aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content" id="guest-invite-modal-content">
-      </div>
+      <div class="modal-content" id="guest-invite-modal-content"></div>
     </div>
   </div>
 {% endblock modal %}

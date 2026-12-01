@@ -23,7 +23,7 @@
                 <div class="min-w-0 flex-grow-1">
                   {% with validator=step.validator action=step.action meta=step.action_meta %}
                     <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
-                      <span class="badge text-bg-primary">{% trans 'Step' %} {{ step.step_number }}</span>
+                      <span class="badge text-bg-primary">{% trans "Step" %} {{ step.step_number }}</span>
                       {% if validator %}
                         <span class="badge text-bg-light text-uppercase small">{{ validator.get_validation_type_display }}</span>
                       {% elif action %}
@@ -34,23 +34,21 @@
                           {{ meta.category_label|default:action.definition.get_action_category_display }}
                         </span>
                       {% endif %}
-                      <h3 class="h6 mb-0">
-                        {{ step.name|default:_("Untitled step") }}
-                      </h3>
+                      <h3 class="h6 mb-0">{{ step.name|default:_("Untitled step") }}</h3>
                       {% if step.description %}
                         <span class="text-muted small">{{ step.description }}</span>
                       {% endif %}
                     </div>
                     {% if validator %}
-                      {% if validator.validation_type == 'AI_ASSIST' %}
+                      {% if validator.validation_type == "AI_ASSIST" %}
                         <p class="text-muted small mb-2">
-                          {% if config.template == 'policy_check' %}
+                          {% if config.template == "policy_check" %}
                             <i class="bi-clipboard-check me-1"></i>{% trans "Policy check" %}
                           {% else %}
                             <i class="bi-stars me-1"></i>{% trans "AI critic" %}
                           {% endif %}
                           ·
-                          {% if config.mode == 'BLOCKING' %}
+                          {% if config.mode == "BLOCKING" %}
                             {% trans "Blocking" %}
                           {% else %}
                             {% trans "Advisory" %}
@@ -72,7 +70,7 @@
                             {% trans "Cost cap" %}: {{ config.cost_cap_cents }}¢/run
                           </div>
                         {% endif %}
-                      {% elif validator.validation_type == 'JSON_SCHEMA' %}
+                      {% elif validator.validation_type == "JSON_SCHEMA" %}
                         <p class="text-muted small mb-2">
                           {% trans "JSON Schema validation" %}
                           {% if step.ruleset %}
@@ -86,9 +84,7 @@
                     {% elif action %}
                       {% with summary=step.action_summary %}
                         {% if summary.message and not step.is_signed_credential_step %}
-                          <p class="small text-muted mb-1 text-break">
-                            {{ summary.message }}
-                          </p>
+                          <p class="small text-muted mb-1 text-break">{{ summary.message }}</p>
                         {% endif %}
                         {% if summary.extras and not step.is_signed_credential_step %}
                           <dl class="row small text-muted mb-0">
@@ -103,9 +99,7 @@
                           </dl>
                         {% endif %}
                         {% if step.credential_ordering_hint %}
-                          <p class="text-muted small mb-0 mt-2">
-                            {{ step.credential_ordering_hint }}
-                          </p>
+                          <p class="text-muted small mb-0 mt-2">{{ step.credential_ordering_hint }}</p>
                         {% endif %}
                       {% endwith %}
                     {% endif %}
@@ -120,7 +114,8 @@
                       <i class="bi-pencil-square"></i>
                       <span class="visually-hidden">{% trans "Edit" %}</span>
                     </a>
-                    <button class="btn btn-light"
+                    <button type="button"
+                            class="btn btn-light"
                             hx-post="{% url 'workflows:workflow_step_move' workflow.pk step.id %}"
                             hx-target="this"
                             hx-swap="none"
@@ -133,7 +128,8 @@
                       <i class="bi-arrow-up"></i>
                       <span class="visually-hidden">{% trans "Move up" %}</span>
                     </button>
-                    <button class="btn btn-light"
+                    <button type="button"
+                            class="btn btn-light"
                             hx-post="{% url 'workflows:workflow_step_move' workflow.pk step.id %}"
                             hx-target="this"
                             hx-swap="none"
@@ -146,7 +142,8 @@
                       <i class="bi-arrow-down"></i>
                       <span class="visually-hidden">{% trans "Move down" %}</span>
                     </button>
-                    <button class="btn btn-danger"
+                    <button type="button"
+                            class="btn btn-danger"
                             hx-post="{% url 'workflows:workflow_step_delete' workflow.pk step.id %}"
                             hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
                             hx-confirm="{% trans 'Remove this step?' %}"
@@ -158,11 +155,9 @@
                   </div>
                 {% endif %}
               </div>
-              {% if config.policy_rules and config.template == 'policy_check' %}
+              {% if config.policy_rules and config.template == "policy_check" %}
                 <div class="mt-3">
-                  <h4 class="h6 text-muted mb-2">
-                    {% trans "Policy sample" %}
-                  </h4>
+                  <h4 class="h6 text-muted mb-2">{% trans "Policy sample" %}</h4>
                   <ul class="list-unstyled small mb-0">
                     {% for rule in config.policy_rules|slice:":3" %}
                       <li>
@@ -180,9 +175,7 @@
                       </li>
                     {% endfor %}
                     {% if config.policy_rules|length > 3 %}
-                      <li class="text-muted">
-                        …
-                      </li>
+                      <li class="text-muted">…</li>
                     {% endif %}
                   </ul>
                 </div>
@@ -199,8 +192,7 @@
           </div>
           {% if not forloop.last %}
             <div class="workflow-step-connector" aria-hidden="true">
-              <div class="workflow-step-arrow">
-              </div>
+              <div class="workflow-step-arrow"></div>
               {% if can_manage_workflow and steps|length < max_step_count %}
                 <button class="workflow-step-add-inline"
                         type="button"
@@ -218,8 +210,7 @@
             {% if can_manage_workflow %}
               <div class="workflow-step-connector workflow-step-connector--terminal"
                    aria-hidden="true">
-                <div class="workflow-step-dotted-line">
-                </div>
+                <div class="workflow-step-dotted-line"></div>
                 <button class="workflow-step-add-terminal"
                         type="button"
                         data-bs-toggle="modal"
@@ -238,12 +229,8 @@
   {% else %}
     <div class="card border-dashed text-center py-5">
       <div class="card-body">
-        <p class="lead mb-2">
-          {% trans "No workflow steps yet" %}
-        </p>
-        <p class="text-muted mb-0">
-          {% trans "Add workflow steps to build your validation workflow." %}
-        </p>
+        <p class="lead mb-2">{% trans "No workflow steps yet" %}</p>
+        <p class="text-muted mb-0">{% trans "Add workflow steps to build your validation workflow." %}</p>
         {% if can_manage_workflow %}
           {% comment %}add your first step button{% endcomment %}
           <button class="btn btn-secondary mt-4"

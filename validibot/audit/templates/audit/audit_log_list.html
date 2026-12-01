@@ -41,9 +41,7 @@
         <div class="card-body">
           <div class="row g-3">
             <div class="col-md-3">
-              <label class="form-label" for="id_action">
-                {{ filter_form.action.label }}
-              </label>
+              <label class="form-label" for="id_action">{{ filter_form.action.label }}</label>
               <select name="action" id="id_action" class="form-select form-select-sm">
                 {% for value, label in filter_form.action.field.choices %}
                   <option value="{{ value }}"
@@ -56,9 +54,7 @@
               </select>
             </div>
             <div class="col-md-3">
-              <label class="form-label" for="id_actor">
-                {{ filter_form.actor.label }}
-              </label>
+              <label class="form-label" for="id_actor">{{ filter_form.actor.label }}</label>
               <input type="text"
                      name="actor"
                      id="id_actor"
@@ -67,9 +63,7 @@
                      placeholder="name@example.com" />
             </div>
             <div class="col-md-2">
-              <label class="form-label" for="id_target_type">
-                {{ filter_form.target_type.label }}
-              </label>
+              <label class="form-label" for="id_target_type">{{ filter_form.target_type.label }}</label>
               <input type="text"
                      name="target_type"
                      id="id_target_type"
@@ -78,9 +72,7 @@
                      placeholder="workflows.Workflow" />
             </div>
             <div class="col-md-2">
-              <label class="form-label" for="id_date_from">
-                {{ filter_form.date_from.label }}
-              </label>
+              <label class="form-label" for="id_date_from">{{ filter_form.date_from.label }}</label>
               <input type="date"
                      name="date_from"
                      id="id_date_from"
@@ -88,9 +80,7 @@
                      value="{{ filter_form.date_from.value|default:'' }}" />
             </div>
             <div class="col-md-2">
-              <label class="form-label" for="id_date_to">
-                {{ filter_form.date_to.label }}
-              </label>
+              <label class="form-label" for="id_date_to">{{ filter_form.date_to.label }}</label>
               <input type="date"
                      name="date_to"
                      id="id_date_to"
@@ -100,9 +90,7 @@
           </div>
 
           {% if filter_form.non_field_errors %}
-            <div class="alert alert-danger mt-3 mb-0" role="alert">
-              {{ filter_form.non_field_errors }}
-            </div>
+            <div class="alert alert-danger mt-3 mb-0" role="alert">{{ filter_form.non_field_errors }}</div>
           {% endif %}
 
           <div class="d-flex flex-wrap gap-2 mt-3">
@@ -132,21 +120,11 @@
           <table class="table table-hover align-middle">
             <thead>
               <tr>
-                <th scope="col">
-                  {% trans "When" %}
-                </th>
-                <th scope="col">
-                  {% trans "Action" %}
-                </th>
-                <th scope="col">
-                  {% trans "Actor" %}
-                </th>
-                <th scope="col">
-                  {% trans "Target" %}
-                </th>
-                <th scope="col" class="text-end">
-                  {% trans "Details" %}
-                </th>
+                <th scope="col">{% trans "When" %}</th>
+                <th scope="col">{% trans "Action" %}</th>
+                <th scope="col">{% trans "Actor" %}</th>
+                <th scope="col">{% trans "Target" %}</th>
+                <th scope="col" class="text-end">{% trans "Details" %}</th>
               </tr>
             </thead>
             <tbody>
@@ -163,9 +141,7 @@
                   </td>
                   <td>
                     {% if entry.actor.erased_at %}
-                      <span class="text-muted fst-italic">
-                        {% trans "(erased)" %}
-                      </span>
+                      <span class="text-muted fst-italic">{% trans "(erased)" %}</span>
                     {% elif entry.actor.user %}
                       {{ entry.actor.user.email }}
                     {% elif entry.actor.email %}
@@ -227,9 +203,7 @@
           </nav>
         {% endif %}
       {% else %}
-        <div class="alert alert-info" role="alert">
-          {% trans "No audit log entries recorded yet." %}
-        </div>
+        <div class="alert alert-info" role="alert">{% trans "No audit log entries recorded yet." %}</div>
       {% endif %}
     </div>
   </div>

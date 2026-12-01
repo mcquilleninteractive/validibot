@@ -27,9 +27,7 @@ Screen switching, Back, and Apply-close are wired in tabular_step_settings.html.
       <div data-modal-screen="input">
         <div class="modal-header">
           <div>
-            <h2 class="modal-title h5 mb-0" id="tabularInferModalLabel">
-              {% trans "Infer columns from a sample" %}
-            </h2>
+            <h2 class="modal-title h5 mb-0" id="tabularInferModalLabel">{% trans "Infer columns from a sample" %}</h2>
             <p class="text-muted small mb-0">
               {% trans "Validibot reads the header and proposes a type for each column." %}
             </p>
@@ -37,8 +35,7 @@ Screen switching, Back, and Apply-close are wired in tabular_step_settings.html.
           <button type="button"
                   class="btn-close"
                   data-bs-dismiss="modal"
-                  aria-label="{% trans 'Close' %}">
-          </button>
+                  aria-label="{% trans 'Close' %}"></button>
         </div>
         <div class="modal-body">
           <label class="form-label" for="id_sample_file">{% trans "Delimited text sample" %}</label>
@@ -49,13 +46,10 @@ Screen switching, Back, and Apply-close are wired in tabular_step_settings.html.
           <p class="form-text">
             {% trans "Comma, tab, semicolon, and pipe delimiters are supported. The filename extension does not matter. Your current columns are kept until you apply the proposal." %}
           </p>
-          <div id="tabular-infer-input-error">
-          </div>
+          <div id="tabular-infer-input-error"></div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-            {% trans "Cancel" %}
-          </button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
           <button type="button"
                   class="btn btn-primary"
                   data-tabular-modal-submit
@@ -80,16 +74,13 @@ Screen switching, Back, and Apply-close are wired in tabular_step_settings.html.
           <button type="button"
                   class="btn-close"
                   data-bs-dismiss="modal"
-                  aria-label="{% trans 'Close' %}">
-          </button>
+                  aria-label="{% trans 'Close' %}"></button>
         </div>
         <div class="modal-body" id="tabular-infer-review-body">
           {% comment %}Populated by the infer endpoint.{% endcomment %}
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-            {% trans "Cancel" %}
-          </button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
           <button type="button" class="btn btn-secondary" data-tabular-modal-back>
             <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>{% trans "Back" %}
           </button>

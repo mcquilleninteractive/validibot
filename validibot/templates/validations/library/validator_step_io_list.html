@@ -32,24 +32,12 @@
           <table class="table table-hover align-middle" data-sortable-table>
             <thead class="table-light">
               <tr>
-                <th class="text-muted small" data-sortable="true">
-                  {% trans "Contract Key" %}
-                </th>
-                <th class="text-muted small" data-sortable="true">
-                  {% trans "Label" %}
-                </th>
-                <th class="text-muted small" data-sortable="true">
-                  {% trans "Direction" %}
-                </th>
-                <th class="text-muted small" data-sortable="true">
-                  {% trans "Data Type" %}
-                </th>
-                <th class="text-muted small" data-sortable="true">
-                  {% trans "Native Name" %}
-                </th>
-                <th class="text-muted small">
-                  {% trans "Description" %}
-                </th>
+                <th class="text-muted small" data-sortable="true">{% trans "Contract Key" %}</th>
+                <th class="text-muted small" data-sortable="true">{% trans "Label" %}</th>
+                <th class="text-muted small" data-sortable="true">{% trans "Direction" %}</th>
+                <th class="text-muted small" data-sortable="true">{% trans "Data Type" %}</th>
+                <th class="text-muted small" data-sortable="true">{% trans "Native Name" %}</th>
+                <th class="text-muted small">{% trans "Description" %}</th>
               </tr>
             </thead>
             <tbody>
@@ -68,9 +56,7 @@
                   <td>
                     <span class="badge text-bg-secondary">{{ definition.get_direction_display }}</span>
                   </td>
-                  <td>
-                    {{ definition.get_data_type_display }}
-                  </td>
+                  <td>{{ definition.get_data_type_display }}</td>
                   <td>
                     {% if definition.native_name %}
                       <code class="d-inline-block text-truncate"

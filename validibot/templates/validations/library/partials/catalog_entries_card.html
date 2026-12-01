@@ -8,18 +8,14 @@
                              tabs
                            {% endif %}">
   <div class="card-header">
-    <div class="card-title">
-      {% trans "Inputs and Outputs" %}
-    </div>
+    <div class="card-title">{% trans "Inputs and Outputs" %}</div>
   </div>
   <div class="card-body">
     {% if not inputs and not outputs %}
       {# Hide the card entirely when no step I/O definitions exist. #}
-      <p class="text-muted mb-0">
-        {% trans "No step inputs or outputs registered yet." %}
-      </p>
+      <p class="text-muted mb-0">{% trans "No step inputs or outputs registered yet." %}</p>
     {% elif flat_mode %}
-      {% with prefix=catalog_tab_prefix|default:'catalog' %}
+      {% with prefix=catalog_tab_prefix|default:"catalog" %}
         {% if step and workflow %}
           <div class="d-flex justify-content-end mb-2">
             <button type="button"
@@ -36,9 +32,7 @@
         {% endif %}
         <div class="catalog-filter mb-3 d-flex flex-row align-items-center">
           <div class="me-2">
-            <label for="{{ prefix }}-flat-filter" class="small">
-              {% trans "Filter:" %}
-            </label>
+            <label for="{{ prefix }}-flat-filter" class="small">{% trans "Filter:" %}</label>
           </div>
           <input type="search"
                  class="form-control form-control-sm"
@@ -52,19 +46,12 @@
             <table class="table table-sm align-middle" data-sortable-table>
               <thead>
                 <tr>
-                  <th class="text-muted small" data-sortable="true">
-                    {% trans "Contract Key" %}
-                  </th>
-                  <th class="text-muted small" data-sortable="true">
-                    {% trans "Direction" %}
-                  </th>
+                  <th class="text-muted small" data-sortable="true">{% trans "Contract Key" %}</th>
+                  <th class="text-muted small" data-sortable="true">{% trans "Direction" %}</th>
                   {% if step %}
-                    <th class="text-muted small text-center">
-                      {% trans "Export" %}
-                    </th>
+                    <th class="text-muted small text-center">{% trans "Export" %}</th>
                   {% endif %}
-                  <th class="text-muted small text-end">
-                  </th>
+                  <th class="text-muted small text-end"></th>
                 </tr>
               </thead>
               <tbody>
@@ -143,9 +130,7 @@
               </tbody>
             </table>
           </div>
-          <p class="text-muted small d-none" data-sv-catalog-empty>
-            {% trans "No entries match your filter." %}
-          </p>
+          <p class="text-muted small d-none" data-sv-catalog-empty>{% trans "No entries match your filter." %}</p>
         </div>
       {% endwith %}
     {% elif show_output_tab %}
@@ -194,15 +179,11 @@
                    data-sv-catalog-filter-target="#{{ catalog_tab_prefix|default:'catalog' }}-input-panel" />
           </div>
           {% if inputs %}
-            {% include 'validations/library/partials/catalog_entry_list.html' with entries=inputs %}
+            {% include "validations/library/partials/catalog_entry_list.html" with entries=inputs %}
           {% else %}
-            <p class="text-muted mb-0">
-              {% trans "No entries." %}
-            </p>
+            <p class="text-muted mb-0">{% trans "No entries." %}</p>
           {% endif %}
-          <p class="text-muted small d-none" data-sv-catalog-empty>
-            {% trans "No entries match your filter." %}
-          </p>
+          <p class="text-muted small d-none" data-sv-catalog-empty>{% trans "No entries match your filter." %}</p>
         </div>
         <div class="tab-pane fade p-3"
              id="{{ catalog_tab_prefix|default:'catalog' }}-output-panel"
@@ -222,23 +203,17 @@
                    data-sv-catalog-filter-target="#{{ catalog_tab_prefix|default:'catalog' }}-output-panel" />
           </div>
           {% if outputs %}
-            {% include 'validations/library/partials/catalog_entry_list.html' with entries=outputs %}
+            {% include "validations/library/partials/catalog_entry_list.html" with entries=outputs %}
           {% else %}
-            <p class="text-muted mb-0">
-              {% trans "No entries." %}
-            </p>
+            <p class="text-muted mb-0">{% trans "No entries." %}</p>
           {% endif %}
-          <p class="text-muted small d-none" data-sv-catalog-empty>
-            {% trans "No entries match your filter." %}
-          </p>
+          <p class="text-muted small d-none" data-sv-catalog-empty>{% trans "No entries match your filter." %}</p>
         </div>
       </div>
     {% elif inputs or outputs %}
-      {% include 'validations/library/partials/catalog_entry_list.html' with entries=inputs %}
+      {% include "validations/library/partials/catalog_entry_list.html" with entries=inputs %}
     {% else %}
-      <p class="text-muted mb-0">
-        {% trans "No step inputs or outputs registered yet." %}
-      </p>
+      <p class="text-muted mb-0">{% trans "No step inputs or outputs registered yet." %}</p>
     {% endif %}
   </div>
 </div>

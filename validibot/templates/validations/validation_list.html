@@ -11,7 +11,7 @@
 {% block app_content %}
   <div class="container-fluid" id="validation-list">
     <div class="app-content-header-bar row">
-      <div class="app-content-header col-12 ">
+      <div class="app-content-header col-12">
         <h1 class="app-page-title">
           <i class="bi bi-shield-check"></i>
           {% trans "Validation Runs" %}
@@ -20,13 +20,9 @@
     </div>
     <form method="get" class="row gy-2 gx-3 align-items-end m-2">
       <div class="col-sm-6 col-md-4 col-lg-3">
-        <label class="form-label" for="status-filter">
-          {% trans "Status" %}
-        </label>
+        <label class="form-label" for="status-filter">{% trans "Status" %}</label>
         <select class="form-select" id="status-filter" name="status">
-          <option value="">
-            {% trans "All statuses" %}
-          </option>
+          <option value="">{% trans "All statuses" %}</option>
           {% for value, label in status_choices %}
             <option value="{{ value }}"
                     {% if value == status_filter %}
@@ -38,13 +34,9 @@
         </select>
       </div>
       <div class="col-sm-6 col-md-4 col-lg-3">
-        <label class="form-label" for="workflow-filter">
-          {% trans "Workflow" %}
-        </label>
+        <label class="form-label" for="workflow-filter">{% trans "Workflow" %}</label>
         <select class="form-select" id="workflow-filter" name="workflow">
-          <option value="">
-            {% trans "All workflows" %}
-          </option>
+          <option value="">{% trans "All workflows" %}</option>
           {% for wf in workflow_options %}
             <option value="{{ wf.pk }}"
                     {% if wf.pk|stringformat:'s' == request.GET.workflow %}
@@ -56,9 +48,7 @@
         </select>
       </div>
       <div class="col-sm-6 col-md-4 col-lg-3">
-        <label class="form-label" for="sort-by">
-          {% trans "Sort" %}
-        </label>
+        <label class="form-label" for="sort-by">{% trans "Sort" %}</label>
         <select class="form-select" id="sort-by" name="sort">
           <option value="-created"
                   {% if current_sort == '-created' %}
@@ -90,9 +80,7 @@
         </select>
       </div>
       <div class="col-sm-6 col-md-4 col-lg-2">
-        <button type="submit" class="btn btn-secondary">
-          {% trans "Filter" %}
-        </button>
+        <button type="submit" class="btn btn-secondary">{% trans "Filter" %}</button>
         {% if request.GET %}
           <a class="btn btn-link text-decoration-none"
              href="{% url 'validations:validation_list' %}">{% trans "Reset filters" %}</a>
@@ -103,35 +91,19 @@
       <table class="table table-bordered table-hover align-middle mb-0 mt-3">
         <thead class="table-light">
           <tr>
-            <th scope="col">
-              {% trans "ID" %}
-            </th>
-            <th scope="col">
-              {% trans "Workflow" %}
-            </th>
-            <th scope="col">
-              {% trans "Submission" %}
-            </th>
-            <th scope="col">
-              {% trans "Source" %}
-            </th>
-            <th scope="col">
-              {% trans "Status" %}
-            </th>
-            <th scope="col" class="text-nowrap">
-              {% trans "Started" %}
-            </th>
-            <th scope="col" class="text-end">
-              {% trans "Actions" %}
-            </th>
+            <th scope="col">{% trans "ID" %}</th>
+            <th scope="col">{% trans "Workflow" %}</th>
+            <th scope="col">{% trans "Submission" %}</th>
+            <th scope="col">{% trans "Source" %}</th>
+            <th scope="col">{% trans "Status" %}</th>
+            <th scope="col" class="text-nowrap">{% trans "Started" %}</th>
+            <th scope="col" class="text-end">{% trans "Actions" %}</th>
           </tr>
         </thead>
         <tbody>
           {% for validation in validations %}
             <tr id="validation-row-{{ validation.pk }}">
-              <td class="fw-semibold">
-                #{{ validation.pk }}
-              </td>
+              <td class="fw-semibold">#{{ validation.pk }}</td>
               <td>
                 <a href="{% url 'workflows:workflow_detail' validation.workflow_id %}">{{ validation.workflow.name }}</a>
               </td>
@@ -146,15 +118,11 @@
                   <span class="text-muted">{% trans "N/A" %}</span>
                 {% endif %}
               </td>
-              <td>
-                {{ validation.get_source_display }}
-              </td>
+              <td>{{ validation.get_source_display }}</td>
               <td>
                 <span class="badge text-bg-secondary text-white {{ validation.status_pill_class }}">{{ validation.get_status_display }}</span>
               </td>
-              <td>
-                {{ validation.created|date:"M j, Y g:i a" }}
-              </td>
+              <td>{{ validation.created|date:"M j, Y g:i a" }}</td>
               <td class="text-end">
                 <div class="btn-group btn-group-sm" role="group">
                   <a class="btn btn-secondary"
@@ -183,7 +151,7 @@
       </table>
     </div>
     {% if is_paginated %}
-      {% include 'core/partial/pagination.html' %}
+      {% include "core/partial/pagination.html" %}
     {% endif %}
   </div>
 {% endblock app_content %}

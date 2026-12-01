@@ -17,16 +17,12 @@
             <h1 class="h5 text-danger mb-3">
               {% blocktrans with name=object.name %}Delete {{ name }}{% endblocktrans %}
             </h1>
-            <p class="text-muted">
-              {% trans "This project and its related records will be removed." %}
-            </p>
+            <p class="text-muted">{% trans "This project and its related records will be removed." %}</p>
             <form method="post">
               {% csrf_token %}
               <div class="d-flex justify-content-end gap-2">
                 <a href="{% url 'projects:project-list' %}" class="btn btn-secondary">{% trans "Cancel" %}</a>
-                <button type="submit" class="btn btn-danger">
-                  {% trans "Delete project" %}
-                </button>
+                <button type="submit" class="btn btn-danger">{% trans "Delete project" %}</button>
               </div>
             </form>
           </div>

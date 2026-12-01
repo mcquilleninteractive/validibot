@@ -54,9 +54,7 @@
 
             {% if unused_codes %}
               <div class="mb-3">
-                <label for="recovery_codes" class="form-label">
-                  {% trans "Unused codes" %}
-                </label>
+                <label for="recovery_codes" class="form-label">{% trans "Unused codes" %}</label>
                 {% comment %}
                   Render one code per line in a monospace readonly
                   textarea — matches allauth's upstream layout but

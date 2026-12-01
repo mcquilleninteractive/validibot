@@ -40,7 +40,7 @@
       </div>
     {% endif %}
     {# ── FMU probe banner (FMU validators only) ── #}
-    {% if validator.validation_type == 'FMU' and validator.fmu_model %}
+    {% if validator.validation_type == "FMU" and validator.fmu_model %}
       <div class="alert alert-info d-flex justify-content-between align-items-center">
         <div>
           <strong>{% trans "FMU Probe Status" %}:</strong>
@@ -51,7 +51,8 @@
         </div>
         {% if not is_locked_validator_version %}
           <div class="d-flex gap-2">
-            <button class="btn btn-secondary"
+            <button type="button"
+                    class="btn btn-secondary"
                     hx-post="{% org_url 'validations:fmu_probe_start' pk=validator.pk %}"
                     hx-trigger="click"
                     hx-target="#probe-status"
@@ -59,7 +60,8 @@
               <i class="bi bi-play-circle me-1"></i>
               {% trans "Run Probe" %}
             </button>
-            <button class="btn btn-secondary"
+            <button type="button"
+                    class="btn btn-secondary"
                     hx-get="{% org_url 'validations:fmu_probe_status' pk=validator.pk %}"
                     hx-trigger="click"
                     hx-target="#probe-status"
@@ -70,8 +72,7 @@
           </div>
         {% endif %}
       </div>
-      <div id="probe-status" class="d-none">
-      </div>
+      <div id="probe-status" class="d-none"></div>
     {% endif %}
     {# ── System validator hero ── #}
     {% if validator.is_system %}
@@ -80,9 +81,7 @@
              style="background-image: url('{% static 'validations/images/validator_cards/'|add:validator.card_image_name %}')">
         </div>
         <div class="validator-hero-content">
-          <div class="validator-hero-title">
-            {{ validator.name }}
-          </div>
+          <div class="validator-hero-title">{{ validator.name }}</div>
         </div>
       </div>
     {% endif %}
@@ -129,23 +128,24 @@
     </ul>
     {# ── Tab content (seamless card body below tabs) ── #}
     <div class="validator-detail-tab-content">
-      {% if active_tab == 'description' %}
-        {% include 'validations/library/partials/validator_description_tab.html' %}
-      {% elif active_tab == 'step_io' %}
-        {% include 'validations/library/partials/validator_step_io_card.html' with inputs=inputs outputs=outputs catalog_tab_prefix=catalog_tab_prefix can_manage_validators=can_manage_validators can_edit_validator=can_edit_validator show_output_tab=show_output_tab active_step_io_tab=active_step_io_tab %}
-      {% elif active_tab == 'assertions' %}
+      {% if active_tab == "description" %}
+        {% include "validations/library/partials/validator_description_tab.html" %}
+      {% elif active_tab == "step_io" %}
+        {% include "validations/library/partials/validator_step_io_card.html" with inputs=inputs outputs=outputs catalog_tab_prefix=catalog_tab_prefix can_manage_validators=can_manage_validators can_edit_validator=can_edit_validator show_output_tab=show_output_tab active_step_io_tab=active_step_io_tab %}
+      {% elif active_tab == "assertions" %}
         {% if can_edit_validator %}
           <div class="validator-detail-tab-toolbar">
-            <button class="btn btn-sm btn-secondary"
+            <button type="button"
+                    class="btn btn-sm btn-secondary"
                     data-bs-toggle="modal"
                     data-bs-target="#modal-rule-create">
               <i class="bi bi-plus me-1"></i>{% trans "Add default assertion" %}
             </button>
           </div>
         {% endif %}
-        {% include 'validations/library/partials/validator_default_assertions_card.html' with assertions=validator_default_assertions can_edit_validator=can_edit_validator %}
-      {% elif active_tab == 'resource_files' %}
-        {% include 'validations/library/partials/validator_resource_files_tab.html' %}
+        {% include "validations/library/partials/validator_default_assertions_card.html" with assertions=validator_default_assertions can_edit_validator=can_edit_validator %}
+      {% elif active_tab == "resource_files" %}
+        {% include "validations/library/partials/validator_resource_files_tab.html" %}
       {% endif %}
     </div>
   </div>
@@ -158,7 +158,7 @@
     </a>
   </div>
   {# ── Modals (only include what the active tab needs) ── #}
-  {% if active_tab == 'step_io' %}
+  {% if active_tab == "step_io" %}
     {% for entry in inputs %}
       {% include "validations/library/partials/step_io_detail_modal.html" with io_definition=entry entry_id=entry.id %}
     {% endfor %}
@@ -173,14 +173,14 @@
         {% include "validations/library/partials/modal_step_io_edit.html" with entry_id=entry_id form=payload.form modal_title=payload.title %}
       {% endfor %}
     {% endif %}
-  {% elif active_tab == 'assertions' %}
+  {% elif active_tab == "assertions" %}
     {% if can_edit_validator %}
       {% include "validations/library/partials/modal_rule_create.html" %}
       {% for rule_id, form in default_assertion_edit_forms.items %}
         {% include "validations/library/partials/modal_rule_edit.html" with rule_id=rule_id form=form %}
       {% endfor %}
     {% endif %}
-  {% elif active_tab == 'resource_files' %}
+  {% elif active_tab == "resource_files" %}
     {% if can_manage_resource_files and resource_file_form %}
       {% include "validations/library/partials/modal_resource_file_create.html" with modal_form=resource_file_form %}
     {% endif %}

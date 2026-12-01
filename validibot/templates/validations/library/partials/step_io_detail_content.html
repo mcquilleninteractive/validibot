@@ -2,35 +2,25 @@
 
 <div class="step-io-detail">
   <dl class="row mb-0">
-    <dt class="col-sm-4 text-muted">
-      {% trans "Contract Key" %}
-    </dt>
+    <dt class="col-sm-4 text-muted">{% trans "Contract Key" %}</dt>
     <dd class="col-sm-8">
       <strong>{{ io_definition.contract_key }}</strong>
     </dd>
     {% if io_definition.label %}
-      <dt class="col-sm-4 text-muted">
-        {% trans "Label" %}
-      </dt>
+      <dt class="col-sm-4 text-muted">{% trans "Label" %}</dt>
       <dd class="col-sm-8">
         {{ io_definition.label }}
       </dd>
     {% endif %}
-    <dt class="col-sm-4 text-muted">
-      {% trans "Direction" %}
-    </dt>
+    <dt class="col-sm-4 text-muted">{% trans "Direction" %}</dt>
     <dd class="col-sm-8">
       <span class="badge text-bg-secondary">{{ io_definition.get_direction_display }}</span>
     </dd>
-    <dt class="col-sm-4 text-muted">
-      {% trans "Data Type" %}
-    </dt>
+    <dt class="col-sm-4 text-muted">{% trans "Data Type" %}</dt>
     <dd class="col-sm-8">
       {{ io_definition.get_data_type_display }}
     </dd>
-    <dt class="col-sm-4 text-muted">
-      {% trans "Native Name" %}
-    </dt>
+    <dt class="col-sm-4 text-muted">{% trans "Native Name" %}</dt>
     <dd class="col-sm-8">
       {% if io_definition.native_name %}
         <code>{{ io_definition.native_name }}</code>
@@ -39,9 +29,7 @@
       {% endif %}
     </dd>
     {% if io_definition.description %}
-      <dt class="col-sm-4 text-muted">
-        {% trans "Description" %}
-      </dt>
+      <dt class="col-sm-4 text-muted">{% trans "Description" %}</dt>
       <dd class="col-sm-8">
         {{ io_definition.description }}
       </dd>

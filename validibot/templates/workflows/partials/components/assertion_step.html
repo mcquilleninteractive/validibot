@@ -38,9 +38,7 @@
               {% endif %}
             </h2>
             {% if assertion.assertion_type != "shacl" and assertion.condition_display %}
-              <p class="text-muted small mb-1">
-                {{ assertion.condition_display }}
-              </p>
+              <p class="text-muted small mb-1">{{ assertion.condition_display }}</p>
             {% endif %}
             {% if assertion.notes %}
               {% comment %}
@@ -70,7 +68,8 @@
               <i class="bi-pencil-square"></i>
               <span class="visually-hidden">{% trans "Edit assertion" %}</span>
             </button>
-            <button class="btn btn-light"
+            <button type="button"
+                    class="btn btn-light"
                     hx-post="{% org_url 'workflows:workflow_step_assertion_move' workflow.pk step.pk assertion.pk %}"
                     hx-target="this"
                     hx-swap="none"
@@ -81,7 +80,8 @@
               <i class="bi-arrow-up"></i>
               <span class="visually-hidden">{% trans "Move assertion up" %}</span>
             </button>
-            <button class="btn btn-light"
+            <button type="button"
+                    class="btn btn-light"
                     hx-post="{% org_url 'workflows:workflow_step_assertion_move' workflow.pk step.pk assertion.pk %}"
                     hx-target="this"
                     hx-swap="none"
@@ -92,7 +92,8 @@
               <i class="bi-arrow-down"></i>
               <span class="visually-hidden">{% trans "Move assertion down" %}</span>
             </button>
-            <button class="btn btn-danger"
+            <button type="button"
+                    class="btn btn-danger"
                     hx-post="{% org_url 'workflows:workflow_step_assertion_delete' workflow.pk step.pk assertion.pk %}"
                     hx-confirm="{% trans 'Delete this assertion?' %}"
                     hx-target="this"

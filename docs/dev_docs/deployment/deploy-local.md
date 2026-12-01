@@ -70,7 +70,7 @@ MFA key is missing:
 `.envs/.local/.postgres` works as-is — no changes needed for local development.
 
 > No local Python with `cryptography`? Generate the Fernet key with Docker:
-> `docker run --rm python:3.13-slim sh -c "pip install -q cryptography && python -c 'from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())'"`
+> `docker run --rm python:3.14-slim sh -c "pip install -q cryptography && python -c 'from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())'"`
 
 Once the containers are up:
 

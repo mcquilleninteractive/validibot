@@ -16,9 +16,7 @@
           <i class="bi bi-building me-2"></i>
           {% trans "Organization" %}
         </h1>
-        <div class="app-page-subtitle ms-3">
-          {% trans "View and manage organization settings." %}
-        </div>
+        <div class="app-page-subtitle ms-3">{% trans "View and manage organization settings." %}</div>
       </div>
       <div class="col-12 col-lg-4 d-flex justify-content-lg-end gap-2 mt-2 mt-lg-0">
         <a class="btn btn-secondary"
@@ -39,25 +37,17 @@
       <div class="col-12 col-xl-8">
         <div class="card shadow-sm h-100">
           <div class="card-body">
-            <h2 class="h5 mb-4">
-              {% trans "Details" %}
-            </h2>
+            <h2 class="h5 mb-4">{% trans "Details" %}</h2>
             <dl class="row mb-0">
-              <dt class="col-sm-4 text-muted">
-                {% trans "Slug" %}
-              </dt>
+              <dt class="col-sm-4 text-muted">{% trans "Slug" %}</dt>
               <dd class="col-sm-8">
                 {{ organization.slug }}
               </dd>
-              <dt class="col-sm-4 text-muted">
-                {% trans "Members" %}
-              </dt>
+              <dt class="col-sm-4 text-muted">{% trans "Members" %}</dt>
               <dd class="col-sm-8">
                 {{ member_count }}
               </dd>
-              <dt class="col-sm-4 text-muted">
-                {% trans "Workspace type" %}
-              </dt>
+              <dt class="col-sm-4 text-muted">{% trans "Workspace type" %}</dt>
               <dd class="col-sm-8">
                 {% if organization.is_personal %}
                   {% trans "Personal workspace" %}
@@ -65,9 +55,7 @@
                   {% trans "Team workspace" %}
                 {% endif %}
               </dd>
-              <dt class="col-sm-4 text-muted">
-                {% trans "Created" %}
-              </dt>
+              <dt class="col-sm-4 text-muted">{% trans "Created" %}</dt>
               <dd class="col-sm-8">
                 {{ organization.created|date:"M j, Y g:i a" }}
               </dd>

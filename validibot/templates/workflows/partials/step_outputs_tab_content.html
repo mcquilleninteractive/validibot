@@ -34,15 +34,9 @@ Context:
     <table class="table table-sm align-middle" data-sortable-table>
       <thead>
         <tr>
-          <th class="text-muted small" data-sortable="true">
-            {% trans "Signal Name" %}
-          </th>
-          <th class="text-muted small" data-sortable="true">
-            {% trans "Direction" %}
-          </th>
-          <th class="text-muted small text-center">
-            {% trans "Export" %}
-          </th>
+          <th class="text-muted small" data-sortable="true">{% trans "Signal Name" %}</th>
+          <th class="text-muted small" data-sortable="true">{% trans "Direction" %}</th>
+          <th class="text-muted small text-center">{% trans "Export" %}</th>
         </tr>
       </thead>
       <tbody>
@@ -52,9 +46,7 @@ Context:
             <td>
               <code class="small">{{ entry.contract_key }}</code>
             </td>
-            <td class="text-muted small">
-              {{ entry.get_direction_display }}
-            </td>
+            <td class="text-muted small">{{ entry.get_direction_display }}</td>
             <td class="text-center">
               {% if entry.contract_key in display_step_outputs %}
                 <i class="bi bi-check-lg text-success"></i>
@@ -68,7 +60,5 @@ Context:
     </table>
   </div>
 {% else %}
-  <p class="text-muted mb-0">
-    {% trans "No step outputs registered yet." %}
-  </p>
+  <p class="text-muted mb-0">{% trans "No step outputs registered yet." %}</p>
 {% endif %}

@@ -25,8 +25,7 @@ selected_roles (list of {code,label}), search_value, role_codes.
   <button type="button"
           class="btn-close"
           data-bs-dismiss="modal"
-          aria-label="{% trans 'Close' %}">
-  </button>
+          aria-label="{% trans 'Close' %}"></button>
 </div>
 <div class="modal-body">
   {% if invitee_user %}
@@ -44,15 +43,9 @@ selected_roles (list of {code,label}), search_value, role_codes.
         <i class="bi-person-circle text-secondary fs-1"></i>
       {% endif %}
       <div>
-        <div class="fw-semibold">
-          {{ invitee_user.name|default:invitee_user.username }}
-        </div>
-        <div class="text-muted small">
-          @{{ invitee_user.username }}
-        </div>
-        <div class="text-muted small">
-          {{ invitee_user.email }}
-        </div>
+        <div class="fw-semibold">{{ invitee_user.name|default:invitee_user.username }}</div>
+        <div class="text-muted small">@{{ invitee_user.username }}</div>
+        <div class="text-muted small">{{ invitee_user.email }}</div>
       </div>
     </div>
     <p class="mb-2">
@@ -88,9 +81,7 @@ selected_roles (list of {code,label}), search_value, role_codes.
         <span class="fw-medium">{{ role.label }}</span>
       </li>
     {% empty %}
-      <li class="list-group-item text-muted">
-        {% trans "No permissions selected." %}
-      </li>
+      <li class="list-group-item text-muted">{% trans "No permissions selected." %}</li>
     {% endfor %}
   </ul>
 </div>

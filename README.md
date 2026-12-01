@@ -11,7 +11,7 @@
 [![Build Status](https://github.com/mcquilleninteractive/validibot/actions/workflows/ci.yml/badge.svg)](https://github.com/mcquilleninteractive/validibot/actions)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/mcquilleninteractive/validibot/badge)](https://scorecard.dev/viewer/?uri=github.com/mcquilleninteractive/validibot)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
-[![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](https://www.python.org/)
+[![Python 3.14](https://img.shields.io/badge/python-3.14-blue.svg)](https://www.python.org/)
 [![Django 6.0](https://img.shields.io/badge/django-6.0-green.svg)](https://djangoproject.com/)
 
 [User Documentation](https://docs.validibot.com/) •

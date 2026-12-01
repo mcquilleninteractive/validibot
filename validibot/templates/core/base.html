@@ -17,7 +17,7 @@
       {% endblock title %}
     </title>
     {% block head %}
-      {% include 'core/partial/head_meta.html' %}
+      {% include "core/partial/head_meta.html" %}
     {% endblock head %}
     {% block javascript %}
       <script defer src="{% static 'js/project.js' %}"></script>
@@ -30,7 +30,7 @@
     <meta name="htmx-config"
           content='{"inlineStyleNonce":"{{ CSP_NONCE }}","inlineScriptNonce":"{{ CSP_NONCE }}","includeIndicatorStyles":false}' />
     {% block css %}
-      {% include 'core/partial/core_css_includes.html' %}
+      {% include "core/partial/core_css_includes.html" %}
     {% endblock css %}
     {% web_tracker %}
   </head>
@@ -44,7 +44,7 @@
     {% block messages %}
       <section id="messages">
         {% if messages %}
-          {% include 'core/partial/toasts.html' %}
+          {% include "core/partial/toasts.html" %}
         {% endif %}
       </section>
     {% endblock messages %}
@@ -69,8 +69,7 @@
             {% block top_bar %}
               {% block breadcrumbs %}
                 <div id="breadcrumbs-wrapper"
-                     class="
-                            {% block breadcrumbs_styles %}
+                     class="{% block breadcrumbs_styles %}
                             {% endblock breadcrumbs_styles %}">
                   {% include "core/partial/breadcrumbs.html" %}
                 </div>
@@ -95,17 +94,13 @@
          id="helpDrawer"
          aria-labelledby="helpDrawerLabel">
       <div class="offcanvas-header">
-        <h5 class="offcanvas-title" id="helpDrawerLabel">
-          {% trans "Help" %}
-        </h5>
+        <h5 class="offcanvas-title" id="helpDrawerLabel">{% trans "Help" %}</h5>
         <button type="button"
                 class="btn-close"
                 data-bs-dismiss="offcanvas"
-                aria-label="{% trans 'Close' %}">
-        </button>
+                aria-label="{% trans 'Close' %}"></button>
       </div>
-      <div class="offcanvas-body" id="helpDrawerBody">
-      </div>
+      <div class="offcanvas-body" id="helpDrawerBody"></div>
     </div>
     {% block inline_javascript %}
       {% comment %}

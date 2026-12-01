@@ -9,18 +9,13 @@
     <div class="modal-content" id="validator-create-modal-content">
       <div class="modal-header">
         <div>
-          <h5 class="modal-title" id="validator-create-modal-title">
-            {% trans "Create validator" %}
-          </h5>
-          <p class="text-muted small mb-0">
-            {% trans "Select the type of validator you want to build." %}
-          </p>
+          <h5 class="modal-title" id="validator-create-modal-title">{% trans "Create validator" %}</h5>
+          <p class="text-muted small mb-0">{% trans "Select the type of validator you want to build." %}</p>
         </div>
         <button type="button"
                 class="btn-close"
                 data-bs-dismiss="modal"
-                aria-label="{% trans 'Close' %}">
-        </button>
+                aria-label="{% trans 'Close' %}"></button>
       </div>
       <div class="modal-body p-0">
         {% if validator_create_options %}
@@ -29,7 +24,7 @@
               <div class="card-body d-flex flex-column">
                 <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4 align-items-stretch">
                   {% for option in validator_create_options %}
-                    {% with input_id='validator-create-option-'|add:option.value|slugify %}
+                    {% with input_id="validator-create-option-"|add:option.value|slugify %}
                       <div class="col">
                         <input class="btn-check step-option validator-create-option"
                                type="radio"
@@ -54,18 +49,12 @@
                           <div class="validator-card__icon mb-3">
                             <i class="bi {{ option.icon }}"></i>
                           </div>
-                          <div class="validator-card__title mb-1">
-                            {{ option.name }}
-                          </div>
+                          <div class="validator-card__title mb-1">{{ option.name }}</div>
                           {% if option.subtitle %}
-                            <div class="validator-card__subtitle text-uppercase">
-                              {{ option.subtitle }}
-                            </div>
+                            <div class="validator-card__subtitle text-uppercase">{{ option.subtitle }}</div>
                           {% endif %}
                           {% if option.description %}
-                            <p class="validator-card__description small mb-0 mt-2">
-                              {{ option.description }}
-                            </p>
+                            <p class="validator-card__description small mb-0 mt-2">{{ option.description }}</p>
                           {% endif %}
                         </label>
                       </div>
@@ -79,17 +68,13 @@
                         data-bs-dismiss="modal">
                   {% trans "Cancel" %}
                 </button>
-                <button type="submit" class="btn btn-primary action-button">
-                  {% trans "Create" %}
-                </button>
+                <button type="submit" class="btn btn-primary action-button">{% trans "Create" %}</button>
               </div>
             </div>
           </form>
         {% else %}
           <div class="p-4">
-            <div class="alert alert-info mb-0" role="alert">
-              {% trans "No validator types are available yet." %}
-            </div>
+            <div class="alert alert-info mb-0" role="alert">{% trans "No validator types are available yet." %}</div>
           </div>
         {% endif %}
       </div>

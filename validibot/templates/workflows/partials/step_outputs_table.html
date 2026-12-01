@@ -31,9 +31,7 @@ Context:
       <table class="table table-sm align-middle" data-sortable-table>
         <thead>
           <tr>
-            <th class="text-muted small" data-sortable="true">
-              {% trans "Slug" %}
-            </th>
+            <th class="text-muted small" data-sortable="true">{% trans "Slug" %}</th>
             <th class="text-muted small text-center">
               {% trans "Export" %}
               <i class="bi bi-info-circle"
@@ -67,9 +65,7 @@ Context:
                 {% if can_manage_workflow %}
                   {% if output.signal_name %}
                     <div class="d-flex align-items-center gap-2">
-                      <span class="badge bg-primary-subtle text-primary">
-                        s.{{ output.signal_name }}
-                      </span>
+                      <span class="badge bg-primary-subtle text-primary">s.{{ output.signal_name }}</span>
                       <form class="d-inline"
                             hx-post="{% url 'workflows:workflow_step_promote_step_io' workflow.pk step.pk output.io_definition.pk %}"
                             hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
@@ -105,9 +101,7 @@ Context:
                     </form>
                   {% endif %}
                 {% elif output.signal_name %}
-                  <span class="badge bg-primary-subtle text-primary">
-                    s.{{ output.signal_name }}
-                  </span>
+                  <span class="badge bg-primary-subtle text-primary">s.{{ output.signal_name }}</span>
                 {% else %}
                   <span class="text-muted">—</span>
                 {% endif %}
@@ -118,8 +112,6 @@ Context:
       </table>
     </div>
   {% else %}
-    <p class="text-muted mb-0">
-      {% trans "No step outputs. This validator doesn't emit named output values." %}
-    </p>
+    <p class="text-muted mb-0">{% trans "No step outputs. This validator doesn't emit named output values." %}</p>
   {% endif %}
 </div>

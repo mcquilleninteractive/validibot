@@ -14,16 +14,12 @@
 {% block app_content %}
   <div id="user-api-key" class="app-page container-fluid">
     <div class="app-content-header-bar row">
-      <div class="app-content-header col-12 ">
-        <h1 class="app-page-title">
-          {% trans "Your API Key" %}
-        </h1>
+      <div class="app-content-header col-12">
+        <h1 class="app-page-title">{% trans "Your API Key" %}</h1>
       </div>
     </div>
     <div class="row">
-      <div class="col-12 col-lg-8">
-        {% include "users/partial/api_key_panel.html" %}
-      </div>
+      <div class="col-12 col-lg-8">{% include "users/partial/api_key_panel.html" %}</div>
     </div>
   </div>
 {% endblock app_content %}

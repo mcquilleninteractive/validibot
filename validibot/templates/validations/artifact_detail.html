@@ -12,9 +12,7 @@
   <div class="container-fluid" id="artifact-detail">
     <div class="app-content-header-bar row">
       <div class="app-content-header col-12 col-lg-8">
-        <h1 class="app-page-title">
-          {% trans "Generated File" %}
-        </h1>
+        <h1 class="app-page-title">{% trans "Generated File" %}</h1>
       </div>
       <div class="col-12 col-lg-4 d-flex flex-wrap justify-content-lg-end align-items-center gap-2 app-page-actions">
         <a class="btn btn-secondary btn-sm"
@@ -117,17 +115,13 @@
       <div class="col-12 col-xl-4">
         <div class="card app-card validation-info-card mb-3">
           <div class="card-header">
-            <div class="card-title">
-              {% trans "Run" %}
-            </div>
+            <div class="card-title">{% trans "Run" %}</div>
           </div>
           <div class="card-body">
             <dl class="row small mb-0">
               <dt class="col-5">{% trans "Run" %}</dt>
               <dd class="col-7">
-                <a href="{% url 'validations:validation_detail' run.pk %}">
-                  #{{ run.pk }}
-                </a>
+                <a href="{% url 'validations:validation_detail' run.pk %}">#{{ run.pk }}</a>
               </dd>
               <dt class="col-5">{% trans "Workflow" %}</dt>
               <dd class="col-7 text-break">

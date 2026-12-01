@@ -16,9 +16,7 @@
           <i class="bi bi-journal-bookmark me-2"></i>
           {% trans "Validator Library" %}
         </h1>
-        <div class="app-page-subtitle ms-3">
-          Reusable validators you can use in workflows.
-        </div>
+        <div class="app-page-subtitle ms-3">Reusable validators you can use in workflows.</div>
       </div>
       <!-- Actions -->
       <div class="col-12 col-lg-4 d-flex justify-content-lg-end mt-3 mt-lg-0">
@@ -62,7 +60,8 @@
           </a>
         </div>
         {% if can_manage_validators %}
-          <button class="btn btn-secondary"
+          <button type="button"
+                  class="btn btn-secondary"
                   data-bs-toggle="modal"
                   data-bs-target="#validatorCreateModal">
             <i class="bi bi-plus me-2"></i>

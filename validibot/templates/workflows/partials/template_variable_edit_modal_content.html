@@ -19,67 +19,46 @@ Context:
       hx-swap="innerHTML">
   {% csrf_token %}
   <div class="modal-header">
-    <h5 class="modal-title">
-      {% blocktrans with name=variable.name %}Edit {{ name }}{% endblocktrans %}
-    </h5>
+    <h5 class="modal-title">{% blocktrans with name=variable.name %}Edit {{ name }}{% endblocktrans %}</h5>
     <button type="button"
             class="btn-close"
             data-bs-dismiss="modal"
-            aria-label="{% trans 'Close' %}">
-    </button>
+            aria-label="{% trans 'Close' %}"></button>
   </div>
   <div class="modal-body">
     <div class="row g-3">
       {# Label (description) #}
       <div class="col-12">
-        <label class="form-label" for="{{ form.description.id_for_label }}">
-          {% trans "Label" %}
-        </label>
+        <label class="form-label" for="{{ form.description.id_for_label }}">{% trans "Label" %}</label>
         {{ form.description }}
-        <div class="form-text">
-          {% trans "Human-readable label shown to submitters." %}
-        </div>
+        <div class="form-text">{% trans "Human-readable label shown to submitters." %}</div>
       </div>
       {# Default value + Units #}
       <div class="col-sm-6">
-        <label class="form-label" for="{{ form.default.id_for_label }}">
-          {% trans "Default value" %}
-        </label>
+        <label class="form-label" for="{{ form.default.id_for_label }}">{% trans "Default value" %}</label>
         {{ form.default }}
-        <div class="form-text">
-          {% trans "Leave empty to make this variable required." %}
-        </div>
+        <div class="form-text">{% trans "Leave empty to make this variable required." %}</div>
       </div>
       <div class="col-sm-6">
-        <label class="form-label" for="{{ form.units.id_for_label }}">
-          {% trans "Units" %}
-        </label>
+        <label class="form-label" for="{{ form.units.id_for_label }}">{% trans "Units" %}</label>
         {{ form.units }}
-        <div class="form-text">
-          {% trans "Informational only." %}
-        </div>
+        <div class="form-text">{% trans "Informational only." %}</div>
       </div>
       {# Variable type radio buttons #}
       <div class="col-12">
-        <label class="form-label d-block">
-          {% trans "Type" %}
-        </label>
+        <label class="form-label d-block">{% trans "Type" %}</label>
         <div class="d-flex gap-3">
           {% for radio in form.variable_type %}
             <div class="form-check">
               {{ radio.tag }}
-              <label class="form-check-label" for="{{ radio.id_for_label }}">
-                {{ radio.choice_label }}
-              </label>
+              <label class="form-check-label" for="{{ radio.id_for_label }}">{{ radio.choice_label }}</label>
             </div>
           {% endfor %}
         </div>
       </div>
       {# -- Number constraints (shown when type=number) -- #}
       <div class="col-sm-6 tplvar-number-fields">
-        <label class="form-label" for="{{ form.min_value.id_for_label }}">
-          {% trans "Min value" %}
-        </label>
+        <label class="form-label" for="{{ form.min_value.id_for_label }}">{% trans "Min value" %}</label>
         {{ form.min_value }}
         <div class="form-check mt-1">
           {{ form.min_exclusive }}
@@ -90,9 +69,7 @@ Context:
         </div>
       </div>
       <div class="col-sm-6 tplvar-number-fields">
-        <label class="form-label" for="{{ form.max_value.id_for_label }}">
-          {% trans "Max value" %}
-        </label>
+        <label class="form-label" for="{{ form.max_value.id_for_label }}">{% trans "Max value" %}</label>
         {{ form.max_value }}
         <div class="form-check mt-1">
           {{ form.max_exclusive }}
@@ -104,13 +81,9 @@ Context:
       </div>
       {# -- Choice values (shown when type=choice) -- #}
       <div class="col-12 tplvar-choice-fields">
-        <label class="form-label" for="{{ form.choices.id_for_label }}">
-          {% trans "Allowed values" %}
-        </label>
+        <label class="form-label" for="{{ form.choices.id_for_label }}">{% trans "Allowed values" %}</label>
         {{ form.choices }}
-        <div class="form-text">
-          {% trans "Enter one allowed value per line. Values are case-sensitive." %}
-        </div>
+        <div class="form-text">{% trans "Enter one allowed value per line. Values are case-sensitive." %}</div>
       </div>
     </div>
   </div>
@@ -120,9 +93,7 @@ Context:
             data-bs-dismiss="modal">
       {% trans "Cancel" %}
     </button>
-    <button type="submit" class="btn btn-primary action-button">
-      {% trans "Save" %}
-    </button>
+    <button type="submit" class="btn btn-primary action-button">{% trans "Save" %}</button>
   </div>
 </form>
 <script nonce="{{ CSP_NONCE }}">

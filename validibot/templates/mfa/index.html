@@ -39,12 +39,8 @@
       <div class="col-12 col-lg-8">
         <div class="card shadow-sm">
           <div class="card-body text-center py-5">
-            <p class="mb-3">
-              {% trans "Redirecting to Security…" %}
-            </p>
-            <a href="{% url 'users:security' %}" class="btn btn-primary">
-              {% trans "Go to Security settings" %}
-            </a>
+            <p class="mb-3">{% trans "Redirecting to Security…" %}</p>
+            <a href="{% url 'users:security' %}" class="btn btn-primary">{% trans "Go to Security settings" %}</a>
           </div>
         </div>
       </div>

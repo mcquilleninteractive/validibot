@@ -20,9 +20,7 @@
             <i class="bi bi-chevron-double-left"></i>
           </a>
         </div>
-        <h1 class="app-page-title mb-0">
-          {% trans "Import Workflow" %}
-        </h1>
+        <h1 class="app-page-title mb-0">{% trans "Import Workflow" %}</h1>
       </div>
     </div>
     <div class="row">
@@ -31,9 +29,7 @@
           {% blocktrans %}Upload a Validibot archive (<code>.vaf</code>) or a workflow definition (<code>.json</code>). The workflow is imported into your current organization as a new copy.{% endblocktrans %}
         </p>
         {# This container is swapped by HTMx with the results or error fragment. #}
-        <div id="import-main">
-          {% include "workflows/import/partials/import_dropzone.html" %}
-        </div>
+        <div id="import-main">{% include "workflows/import/partials/import_dropzone.html" %}</div>
       </div>
     </div>
   </div>

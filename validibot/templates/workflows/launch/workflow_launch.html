@@ -26,15 +26,13 @@
       </div>
     </div>
     <div id="workflow-launch-panel">
-      {% with mode=panel_mode|default:'form' %}
-        {% if mode != 'status' and not workflow.is_active %}
+      {% with mode=panel_mode|default:"form" %}
+        {% if mode != "status" and not workflow.is_active %}
           <div class="alert alert-warning d-flex align-items-start gap-2"
                role="alert">
             <i class="bi-pause-circle-fill fs-4"></i>
             <div>
-              <p class="mb-1 fw-semibold">
-                {% trans "This workflow is currently inactive." %}
-              </p>
+              <p class="mb-1 fw-semibold">{% trans "This workflow is currently inactive." %}</p>
               <p class="mb-1">
                 {% trans "Re-enable the workflow from the settings page before launching new runs." %}
               </p>
@@ -42,21 +40,17 @@
                  href="{% org_url 'workflows:workflow_detail' pk=workflow.pk %}">{% trans "Manage workflow" %}</a>
             </div>
           </div>
-        {% elif mode != 'status' and not has_steps %}
+        {% elif mode != "status" and not has_steps %}
           <div class="alert alert-info d-flex align-items-start gap-2" role="alert">
             <i class="bi-diagram-3 fs-4"></i>
             <div>
-              <p class="mb-1 fw-semibold">
-                {% trans "This workflow has no steps yet." %}
-              </p>
-              <p class="mb-1">
-                {% trans "Add at least one validation step before launching new runs." %}
-              </p>
+              <p class="mb-1 fw-semibold">{% trans "This workflow has no steps yet." %}</p>
+              <p class="mb-1">{% trans "Add at least one validation step before launching new runs." %}</p>
               <a class="btn btn-sm btn-secondary mt-2"
                  href="{% org_url 'workflows:workflow_detail' pk=workflow.pk %}">{% trans "Manage workflow" %}</a>
             </div>
           </div>
-        {% elif mode != 'status' and not can_execute %}
+        {% elif mode != "status" and not can_execute %}
           <div class="alert alert-warning d-flex align-items-center" role="alert">
             <i class="bi-exclamation-triangle-fill me-2"></i>
             <div>
@@ -65,9 +59,7 @@
                 {% endblocktrans %}
             </div>
           </div>
-          <p class="text-muted">
-            {% trans "You can still review the workflow configuration from the Info tab." %}
-          </p>
+          <p class="text-muted">{% trans "You can still review the workflow configuration from the Info tab." %}</p>
         {% else %}
           {% include "workflows/launch/partials/submit_content_form.html" %}
         {% endif %}

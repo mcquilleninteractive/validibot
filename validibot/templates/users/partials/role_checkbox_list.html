@@ -30,14 +30,10 @@ Expected context:
           {{ option.label }}
         </label>
         {% if option.help %}
-          <div class="form-text">
-            {{ option.help }}
-          </div>
+          <div class="form-text">{{ option.help }}</div>
         {% endif %}
         {% if option.implied %}
-          <div class="form-text text-muted">
-            {% trans "Granted automatically by a higher-level role." %}
-          </div>
+          <div class="form-text text-muted">{% trans "Granted automatically by a higher-level role." %}</div>
         {% endif %}
         {% if option.disabled and option.checked %}
           <input type="hidden"

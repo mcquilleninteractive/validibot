@@ -60,15 +60,11 @@
               {% for field in form %}
                 {{ field }}
                 {% for error in field.errors %}
-                  <div class="invalid-feedback d-block">
-                    {{ error }}
-                  </div>
+                  <div class="invalid-feedback d-block">{{ error }}</div>
                 {% endfor %}
               {% endfor %}
               {% for error in form.non_field_errors %}
-                <div class="alert alert-danger mt-3 mb-0">
-                  {{ error }}
-                </div>
+                <div class="alert alert-danger mt-3 mb-0">{{ error }}</div>
               {% endfor %}
             </div>
 

@@ -406,15 +406,15 @@ Generate the core Django secrets:
 
 ```bash
 # DJANGO_SECRET_KEY
-docker run --rm python:3.13-alpine python -c \
+docker run --rm python:3.14-alpine python -c \
   "from secrets import token_urlsafe; print(token_urlsafe(50))"
 
 # DJANGO_API_KEY_DIGEST_KEY
-docker run --rm python:3.13-alpine python -c \
+docker run --rm python:3.14-alpine python -c \
   "from secrets import token_urlsafe; print(token_urlsafe(32))"
 
 # DJANGO_MFA_ENCRYPTION_KEY (must be Fernet-format)
-docker run --rm python:3.13-alpine sh -c \
+docker run --rm python:3.14-alpine sh -c \
   "pip install -q cryptography && python -c 'from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())'"
 ```
 
@@ -422,11 +422,11 @@ Generate the remaining secrets:
 
 ```bash
 # WORKER_API_KEY
-docker run --rm python:3.13-alpine python -c \
+docker run --rm python:3.14-alpine python -c \
   "from secrets import token_urlsafe; print(token_urlsafe(32))"
 
 # DJANGO_ADMIN_URL
-docker run --rm python:3.13-alpine python -c \
+docker run --rm python:3.14-alpine python -c \
   "from secrets import token_urlsafe; print(token_urlsafe(16) + '/')"
 ```
 

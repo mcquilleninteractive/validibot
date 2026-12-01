@@ -47,9 +47,7 @@
     {% if is_polling %}
       {% if cancel_url %}
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-          <div class="text-muted small">
-            {% trans "Refreshing automatically…" %}
-          </div>
+          <div class="text-muted small">{% trans "Refreshing automatically…" %}</div>
           <div>
             <button class="btn btn-danger"
                     type="button"
@@ -63,15 +61,11 @@
           </div>
         </div>
       {% else %}
-        <div class="text-muted small">
-          {% trans "Refreshing automatically…" %}
-        </div>
+        <div class="text-muted small">{% trans "Refreshing automatically…" %}</div>
       {% endif %}
     {% elif run.status == "CANCELED" %}
       <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-        <div class="text-muted small">
-          {% trans "This run was canceled." %}
-        </div>
+        <div class="text-muted small">{% trans "This run was canceled." %}</div>
         <div class="d-flex flex-wrap gap-2">
           <a class="btn btn-secondary"
              href="{% if launch_url %}{{ launch_url }}{% else %}{% org_url 'workflows:workflow_launch' pk=workflow.pk %}{% endif %}">

@@ -14,27 +14,19 @@ version mismatches, skipped catalog resources) the import collected.
     </div>
   </div>
 
-  <p class="text-muted small">
-    {% trans "Open the workflow to review its steps before you launch it." %}
-  </p>
+  <p class="text-muted small">{% trans "Open the workflow to review its steps before you launch it." %}</p>
 
   <dl class="row small">
-    <dt class="col-5 col-sm-4">
-      {% trans "Steps" %}
-    </dt>
+    <dt class="col-5 col-sm-4">{% trans "Steps" %}</dt>
     <dd class="col-7 col-sm-8">
       {{ components.steps|default:0 }}
     </dd>
-    <dt class="col-5 col-sm-4">
-      {% trans "Assertions" %}
-    </dt>
+    <dt class="col-5 col-sm-4">{% trans "Assertions" %}</dt>
     <dd class="col-7 col-sm-8">
       {{ components.assertions|default:0 }}
     </dd>
     {% if components.signal_mappings %}
-      <dt class="col-5 col-sm-4">
-        {% trans "Signal mappings" %}
-      </dt>
+      <dt class="col-5 col-sm-4">{% trans "Signal mappings" %}</dt>
       <dd class="col-7 col-sm-8">
         {{ components.signal_mappings }}
       </dd>
@@ -49,9 +41,7 @@ version mismatches, skipped catalog resources) the import collected.
       </div>
       <ul class="mb-0 small">
         {% for warning in warnings %}
-          <li>
-            {{ warning }}
-          </li>
+          <li>{{ warning }}</li>
         {% endfor %}
       </ul>
     </div>
@@ -62,8 +52,6 @@ version mismatches, skipped catalog resources) the import collected.
       <i class="bi bi-box-arrow-in-right me-1"></i>
       {% trans "Go to workflow" %}
     </a>
-    <a class="btn btn-outline-secondary" href="{{ list_url }}">
-      {% trans "Back to workflow list" %}
-    </a>
+    <a class="btn btn-outline-secondary" href="{{ list_url }}">{% trans "Back to workflow list" %}</a>
   </div>
 </div>

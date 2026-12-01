@@ -2,12 +2,8 @@
 
 <tr id="workflow-item-wrapper-{{ workflow.pk }}">
   <td class="align-middle">
-    <div class="fw-semibold">
-      {{ workflow.name }}
-    </div>
-    <div class="text-muted small">
-      {{ workflow.slug }}
-    </div>
+    <div class="fw-semibold">{{ workflow.name }}</div>
+    <div class="text-muted small">{{ workflow.slug }}</div>
     {% if workflow.is_locked %}
       <span class="badge text-bg-warning text-dark mt-1">{% trans "Locked" %}</span>
     {% endif %}
@@ -40,9 +36,7 @@
       <span class="text-muted">--</span>
     {% endif %}
   </td>
-  <td class="align-middle text-muted small">
-    {{ workflow.modified|date:"M j, Y" }}
-  </td>
+  <td class="align-middle text-muted small">{{ workflow.modified|date:"M j, Y" }}</td>
   <td class="align-middle text-end">
     {% include "workflows/partials/components/workflow_actions.html" with workflow=workflow show_archived=show_archived current_layout=current_layout %}
   </td>

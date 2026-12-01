@@ -67,7 +67,7 @@ settings raise an error if the secret key or MFA key is missing.
 > you already have:
 >
 > ```bash
-> docker run --rm python:3.13-slim sh -c "pip install -q cryptography && \
+> docker run --rm python:3.14-slim sh -c "pip install -q cryptography && \
 >   python -c 'from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())'"
 > ```
 

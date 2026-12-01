@@ -2,14 +2,10 @@
 
 <div class="text-start">
   <p>
-    <strong>{% trans 'CEL Hints' %}</strong>
+    <strong>{% trans "CEL Hints" %}</strong>
   </p>
-  <p>
-    CEL expressions reference data using namespace prefixes.
-  </p>
-  <p>
-    Examples:
-  </p>
+  <p>CEL expressions reference data using namespace prefixes.</p>
+  <p>Examples:</p>
   <ul class="mb-2 ps-3">
     <li>
       <code class="cel-reference">s.price</code> &gt; 0
@@ -22,15 +18,13 @@
     </li>
   </ul>
   <p class="mb-1">
-    <strong>{% trans 'Namespace prefixes:' %}</strong> {% trans 'Use' %} <code>p.</code> {% trans 'for payload (raw submission data),' %} <code>s.</code> {% trans 'for signals (author-defined named values), and' %} <code>submission.</code> {% trans 'for submission metadata and server facts (e.g.' %} <code>submission.uploaded_at</code>{% trans ').' %}
+    <strong>{% trans "Namespace prefixes:" %}</strong> {% trans "Use" %} <code>p.</code> {% trans "for payload (raw submission data)," %} <code>s.</code> {% trans "for signals (author-defined named values), and" %} <code>submission.</code> {% trans "for submission metadata and server facts (e.g." %} <code>submission.uploaded_at</code>{% trans ")." %}
   </p>
   <p class="mb-1">
-    <strong>{% trans 'XML tip:' %}</strong> {% trans 'Numeric values need casting:' %} <code>double(<span class="cel-reference">s.price</span>) &gt; 0</code>
+    <strong>{% trans "XML tip:" %}</strong> {% trans "Numeric values need casting:" %} <code>double(<span class="cel-reference">s.price</span>) &gt; 0</code>
   </p>
   <p class="mb-1">
-    <strong>{% trans 'XML attributes:' %}</strong> {% trans 'Use the @ prefix with bracket notation:' %} <code>m["@Conductivity"]</code>
+    <strong>{% trans "XML attributes:" %}</strong> {% trans "Use the @ prefix with bracket notation:" %} <code>m["@Conductivity"]</code>
   </p>
-  <p>
-    Click to open full CEL expression help in a new tab.
-  </p>
+  <p>Click to open full CEL expression help in a new tab.</p>
 </div>

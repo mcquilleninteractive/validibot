@@ -23,7 +23,7 @@
             </a>
           </div>
           <h1 class="app-page-title mb-0">
-            {% trans 'Step' %} {{ step.step_number }}:
+            {% trans "Step" %} {{ step.step_number }}:
             {{ step.name|default:"( no name )" }}
           </h1>
         </div>
@@ -74,13 +74,13 @@
               </div>
             {% endif %}
           </div>
-          {% include 'workflows/partials/assertions_editor_content.html' %}
+          {% include "workflows/partials/assertions_editor_content.html" %}
         </div>
       </div>
       {% include "workflows/partials/resizable_columns_handle.html" %}
       <div class="resizable-panel d-flex flex-column gap-2 pb-3">
-        {% include 'workflows/partials/components/step_details_card.html' %}
-        {% include 'workflows/partials/workflow_data_card.html' %}
+        {% include "workflows/partials/components/step_details_card.html" %}
+        {% include "workflows/partials/workflow_data_card.html" %}
       </div>
     </div>
   </div>
@@ -91,8 +91,7 @@
     <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content" id="default-assertions-modal-content">
         <div class="modal-body text-center text-muted py-5">
-          <div class="spinner-border" role="status">
-          </div>
+          <div class="spinner-border" role="status"></div>
         </div>
       </div>
     </div>
@@ -104,8 +103,7 @@
     <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content" id="workflow-assertion-modal-content">
         <div class="modal-body text-center text-muted py-5">
-          <div class="spinner-border" role="status">
-          </div>
+          <div class="spinner-border" role="status"></div>
         </div>
       </div>
     </div>
@@ -123,15 +121,12 @@
               <h2 class="modal-title fs-5" id="tabular-assertion-stage-title">
                 {% trans "Which kind of assertion?" %}
               </h2>
-              <p class="small text-muted mb-0">
-                {% trans "Choose when the rule has enough context to run." %}
-              </p>
+              <p class="small text-muted mb-0">{% trans "Choose when the rule has enough context to run." %}</p>
             </div>
             <button type="button"
                     class="btn-close"
                     data-bs-dismiss="modal"
-                    aria-label="{% trans 'Close' %}">
-            </button>
+                    aria-label="{% trans 'Close' %}"></button>
           </div>
           <div class="modal-body d-grid gap-2">
             {% for stage, label, description, icon in tabular_stage_choices %}
@@ -163,8 +158,7 @@
     <div class="modal-dialog modal-xl modal-dialog-centered">
       <div class="modal-content" id="catalog-entry-detail-modal-content">
         <div class="modal-body text-center text-muted py-5">
-          <div class="spinner-border" role="status">
-          </div>
+          <div class="spinner-border" role="status"></div>
         </div>
       </div>
     </div>
@@ -176,8 +170,7 @@
     <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content" id="display-step-outputs-modal-content">
         <div class="modal-body text-center text-muted py-5">
-          <div class="spinner-border" role="status">
-          </div>
+          <div class="spinner-border" role="status"></div>
         </div>
       </div>
     </div>
@@ -189,8 +182,7 @@
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content" id="template-variable-edit-modal-content">
         <div class="modal-body text-center text-muted py-5">
-          <div class="spinner-border" role="status">
-          </div>
+          <div class="spinner-border" role="status"></div>
         </div>
       </div>
     </div>
@@ -202,8 +194,7 @@
     <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content" id="step-io-edit-modal-content">
         <div class="modal-body text-center text-muted py-5">
-          <div class="spinner-border" role="status">
-          </div>
+          <div class="spinner-border" role="status"></div>
         </div>
       </div>
     </div>

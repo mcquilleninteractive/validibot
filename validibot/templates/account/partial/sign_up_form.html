@@ -14,12 +14,12 @@
     is rendered raw so it carries no label — HoneypotInput hides the input.
   {% endcomment %}
   {% for field in form %}
-    {% if field.name == 'company' %}
+    {% if field.name == "company" %}
       {# Honeypot: rendered raw (no crispy, so no label leaks). The #}
       {# HoneypotInput widget hides the input itself off-screen and from #}
       {# assistive tech — see validibot.users.widgets.HoneypotInput. #}
       {{ field }}
-    {% elif field.name != 'terms_accepted' and field.name != 'captcha' %}
+    {% elif field.name != "terms_accepted" and field.name != "captcha" %}
       {{ field|as_crispy_field }}
     {% endif %}
   {% endfor %}
@@ -34,9 +34,7 @@
     partial with one that includes proper URLs.
   {% endcomment %}
   {% if form.terms_accepted %}
-    <div class="mb-3">
-      {{ form.terms_accepted|as_crispy_field }}
-    </div>
+    <div class="mb-3">{{ form.terms_accepted|as_crispy_field }}</div>
   {% endif %}
   {% comment %}
     reCAPTCHA field - only present if RECAPTCHA_PUBLIC_KEY and RECAPTCHA_PRIVATE_KEY
@@ -46,9 +44,7 @@
     <div class="mb-3">
       {{ form.captcha }}
       {% if form.captcha.errors %}
-        <div class="text-danger small mt-1">
-          {{ form.captcha.errors.0 }}
-        </div>
+        <div class="text-danger small mt-1">{{ form.captcha.errors.0 }}</div>
       {% endif %}
     </div>
   {% endif %}
@@ -57,7 +53,5 @@
            name="{{ redirect_field_name }}"
            value="{{ redirect_field_value }}" />
   {% endif %}
-  <button id="sign_up_btn" class="btn btn-secondary" type="submit">
-    {% trans "Sign Up" %} »
-  </button>
+  <button id="sign_up_btn" class="btn btn-secondary" type="submit">{% trans "Sign Up" %} »</button>
 </form>

@@ -1,9 +1,9 @@
 # Base image pinned by digest for reproducible, tamper-evident builds (OSSF
 # Scorecard Pinned-Dependencies). Dependabot's docker ecosystem bumps the
 # digest+tag together so the base still receives security patches.
-FROM ghcr.io/astral-sh/uv:python3.13-bookworm-slim@sha256:531f855bda2c73cd6ef67d56b733b357cea384185b3022bd09f05e002cd144ca
-COPY --from=ghcr.io/astral-sh/uv:0.13.5@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff /uv /uvx /usr/local/bin/
-RUN python -m pip install --no-cache-dir --no-deps "pip @ https://files.pythonhosted.org/packages/3f/06/3e4420302363fbb71be3c7f35ce042f54bfca330e3e66b3a2e3c4cca579f/pip-26.2.2-py3-none-any.whl#sha256=fd7f4dfa8190e014013b9f08f3e973f4e4c26ffd179a204895533a7254813a70"
+FROM ghcr.io/astral-sh/uv:python3.14-trixie-slim@sha256:43543ac0088cb17d2d690ee9a837bbabbdf4a7ca688789514390ef5839cb4401
+COPY --from=ghcr.io/astral-sh/uv:0.13.12@sha256:9a080616fc96583cc7014041433121eec66b0e00d255a25b4d9ba81397716fbb /uv /uvx /usr/local/bin/
+RUN python -m pip install --no-cache-dir --no-deps "pip @ https://files.pythonhosted.org/packages/07/25/ee8c38ae72d66b844ce8eb9711ba905dba21ca1a8a0c960057c41cd23337/pip-26.3-py3-none-any.whl#sha256=f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13"
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -82,7 +82,7 @@ RUN (getent group 1000 || groupadd --gid 1000 dev-user) \
 
 # Place executables in the environment at the front of the path
 ENV PATH="${APP_HOME}/.venv/bin:${PATH}"
-ENV PYTHONPATH="${APP_HOME}/.venv/lib/python3.13/site-packages"
+ENV PYTHONPATH="${APP_HOME}/.venv/lib/python3.14/site-packages"
 
 # Entrypoint runs as root to fix Docker socket permissions, then drops to django via gosu
 USER root

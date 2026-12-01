@@ -10,7 +10,7 @@
 {% endblock left_sidebar %}
 {% block app_content %}
   <div id="project-list" class="container-fluid">
-    <div class="app-content-header-bar row ">
+    <div class="app-content-header-bar row">
       <div class="app-content-header col-12 col-lg-6 d-flex flex-row align-items-center mb-2 mb-lg-0 p-0">
         <h1 class="app-page-title me-3">
           <i class="bi bi-collection me-2"></i>
@@ -31,18 +31,10 @@
             <table class="table align-middle mb-0">
               <thead class="table-light">
                 <tr>
-                  <th scope="col">
-                    {% trans "Name" %}
-                  </th>
-                  <th scope="col" class="text-center">
-                    {% trans "Color" %}
-                  </th>
-                  <th scope="col" class="d-none d-md-table-cell">
-                    {% trans "Description" %}
-                  </th>
-                  <th scope="col" class="text-end">
-                    {% trans "Actions" %}
-                  </th>
+                  <th scope="col">{% trans "Name" %}</th>
+                  <th scope="col" class="text-center">{% trans "Color" %}</th>
+                  <th scope="col" class="d-none d-md-table-cell">{% trans "Description" %}</th>
+                  <th scope="col" class="text-end">{% trans "Actions" %}</th>
                 </tr>
               </thead>
               <tbody>
@@ -97,9 +89,7 @@
             </table>
           </div>
         {% else %}
-          <div class="p-4 text-center text-muted">
-            {% trans "No projects yet." %}
-          </div>
+          <div class="p-4 text-center text-muted">{% trans "No projects yet." %}</div>
         {% endif %}
       </div>
     </div>

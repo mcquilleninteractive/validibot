@@ -22,9 +22,7 @@
       {% endif %}
     </div>
     {% if step.description %}
-      <p class="text-muted mb-3">
-        {{ step.description|linebreaksbr }}
-      </p>
+      <p class="text-muted mb-3">{{ step.description|linebreaksbr }}</p>
     {% endif %}
     {% comment %}
                           <div class="text-muted small">
@@ -35,7 +33,7 @@
                           </div>
     {% endcomment %}
     {% if step.public_tabular %}
-      {% include 'workflows/partials/components/public_tabular_details.html' %}
+      {% include "workflows/partials/components/public_tabular_details.html" %}
     {% elif step.public_schema %}
       <div class="mt-3">
         <button class="btn btn-sm btn-secondary"
@@ -71,7 +69,6 @@
 </div>
 {% if not forloop.last and steps|length > 1 %}
   <div class="workflow-step-connector" aria-hidden="true">
-    <div class="workflow-step-arrow">
-    </div>
+    <div class="workflow-step-arrow"></div>
   </div>
 {% endif %}

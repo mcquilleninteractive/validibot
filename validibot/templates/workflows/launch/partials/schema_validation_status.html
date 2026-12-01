@@ -12,9 +12,7 @@
     <strong>{% trans "Input validation errors:" %}</strong>
     <ul class="mb-0 mt-1">
       {% for error in validation_errors %}
-        <li>
-          {{ error }}
-        </li>
+        <li>{{ error }}</li>
       {% endfor %}
     </ul>
   </div>

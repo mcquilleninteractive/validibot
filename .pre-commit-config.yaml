@@ -3,11 +3,11 @@ default_stages: [pre-commit]
 minimum_pre_commit_version: "3.2.0"
 
 default_language_version:
-  python: python3.13
+  python: python3.14
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
+    rev: v6.0.0
     hooks:
       - id: trailing-whitespace
       - id: end-of-file-fixer
@@ -38,12 +38,12 @@ repos:
           )$
 
   - repo: https://github.com/trufflesecurity/trufflehog
-    rev: v3.93.3
+    rev: v3.100.1
     hooks:
       - id: trufflehog
 
   - repo: https://github.com/adamchainz/django-upgrade
-    rev: '1.25.0'
+    rev: '1.33.0'
     hooks:
       - id: django-upgrade
         args: ['--target-version', '5.0']
@@ -64,7 +64,7 @@ repos:
       - id: ruff-format
 
   - repo: https://github.com/Riverside-Healthcare/djLint
-    rev: v1.38.1
+    rev: v1.54.2
     hooks:
       - id: djlint-reformat-django
         exclude: users/widgets

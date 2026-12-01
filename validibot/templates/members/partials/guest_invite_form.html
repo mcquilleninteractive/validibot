@@ -7,8 +7,7 @@
   <button type="button"
           class="btn-close"
           data-bs-dismiss="modal"
-          aria-label="{% trans 'Close' %}">
-  </button>
+          aria-label="{% trans 'Close' %}"></button>
 </div>
 <form method="post"
       action="{% org_url 'members:guest_invite_create' %}"
@@ -25,8 +24,7 @@
           <button type="button"
                   class="btn-close"
                   data-bs-dismiss="alert"
-                  aria-label="{% trans 'Close' %}">
-          </button>
+                  aria-label="{% trans 'Close' %}"></button>
         </div>
       {% endfor %}
     {% endif %}
@@ -36,9 +34,7 @@
       {% endblocktrans %}
     </p>
     <div class="mb-3">
-      <label for="email" class="form-label">
-        {% trans "Email address" %}
-      </label>
+      <label for="email" class="form-label">{% trans "Email address" %}</label>
       <input type="email"
              class="form-control"
              id="email"
@@ -49,9 +45,7 @@
              autofocus />
     </div>
     <div class="mb-3">
-      <label class="form-label">
-        {% trans "Workflow Access" %}
-      </label>
+      <label class="form-label">{% trans "Workflow Access" %}</label>
       <div class="form-check">
         <input class="form-check-input"
                type="radio"
@@ -90,9 +84,7 @@
          {% if scope == 'ALL' %}
            style="display: none;"
          {% endif %}>
-      <label class="form-label">
-        {% trans "Select workflows" %}
-      </label>
+      <label class="form-label">{% trans "Select workflows" %}</label>
       <div class="border rounded p-2"
            style="max-height: 200px;
                   overflow-y: auto">
@@ -106,14 +98,10 @@
                    {% if workflow.pk|stringformat:"s" in selected_workflow_ids %}
                      checked
                    {% endif %} />
-            <label class="form-check-label" for="workflow-{{ workflow.pk }}">
-              {{ workflow.name }}
-            </label>
+            <label class="form-check-label" for="workflow-{{ workflow.pk }}">{{ workflow.name }}</label>
           </div>
         {% empty %}
-          <p class="text-muted mb-0 small">
-            {% trans "No active workflows available." %}
-          </p>
+          <p class="text-muted mb-0 small">{% trans "No active workflows available." %}</p>
         {% endfor %}
       </div>
     </div>

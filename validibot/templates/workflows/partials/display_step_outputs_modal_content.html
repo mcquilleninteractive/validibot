@@ -21,14 +21,11 @@ Context:
       hx-swap="innerHTML">
   {% csrf_token %}
   <div class="modal-header">
-    <h5 class="modal-title">
-      {% trans "Step Outputs to Display" %}
-    </h5>
+    <h5 class="modal-title">{% trans "Step Outputs to Display" %}</h5>
     <button type="button"
             class="btn-close"
             data-bs-dismiss="modal"
-            aria-label="{% trans 'Close' %}">
-    </button>
+            aria-label="{% trans 'Close' %}"></button>
   </div>
   <div class="modal-body">
     <p class="text-muted small mb-3">
@@ -44,9 +41,7 @@ Context:
         {% endfor %}
       </div>
     {% else %}
-      <p class="text-muted">
-        {% trans "No step outputs available for this step." %}
-      </p>
+      <p class="text-muted">{% trans "No step outputs available for this step." %}</p>
     {% endif %}
   </div>
   <div class="modal-footer">
@@ -55,8 +50,6 @@ Context:
             data-bs-dismiss="modal">
       {% trans "Cancel" %}
     </button>
-    <button type="submit" class="btn btn-primary action-button">
-      {% trans "Save" %}
-    </button>
+    <button type="submit" class="btn btn-primary action-button">{% trans "Save" %}</button>
   </div>
 </form>

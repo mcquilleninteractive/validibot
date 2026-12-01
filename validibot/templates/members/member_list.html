@@ -54,9 +54,7 @@
               <span class="badge text-bg-secondary ms-2">{{ memberships|length }}</span>
             </div>
           </div>
-          <div class="card-body">
-            {% include "members/partials/member_table.html" %}
-          </div>
+          <div class="card-body">{% include "members/partials/member_table.html" %}</div>
         </div>
       </div>
       <div class="col-12 col-lg-5">
@@ -107,9 +105,7 @@
                 {% endfor %}
               </div>
             {% else %}
-              <p class="text-muted mb-0">
-                {% trans "No pending invitations." %}
-              </p>
+              <p class="text-muted mb-0">{% trans "No pending invitations." %}</p>
             {% endif %}
           </div>
         </div>
@@ -124,8 +120,7 @@
        tabindex="-1"
        aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content" id="member-invite-modal-content">
-      </div>
+      <div class="modal-content" id="member-invite-modal-content"></div>
     </div>
   </div>
 {% endblock modal %}

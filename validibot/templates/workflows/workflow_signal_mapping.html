@@ -18,9 +18,7 @@
             <h1 class="app-page-title mb-0 text-truncate">
               <i class="bi bi-bullseye me-2"></i>{% trans "Signals" %}
             </h1>
-            <span class="text-muted">
-              {{ workflow.name }}
-            </span>
+            <span class="text-muted">{{ workflow.name }}</span>
           </div>
         </div>
       </div>
@@ -55,9 +53,7 @@
       <div class="resizable-panel d-flex flex-column gap-2 pb-3">
         <div class="card shadow-sm flex-grow-1">
           <div class="card-header d-flex justify-content-between align-items-center">
-            <h6 class="mb-0">
-              {% trans "Signal Mappings" %}
-            </h6>
+            <h6 class="mb-0">{% trans "Signal Mappings" %}</h6>
             <span class="badge bg-dark">{{ mappings|length }}</span>
           </div>
           <div class="card-body p-0"
@@ -84,8 +80,7 @@
     <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content" id="signal-mapping-modal-content">
         <div class="modal-body text-center text-muted py-5">
-          <div class="spinner-border" role="status">
-          </div>
+          <div class="spinner-border" role="status"></div>
         </div>
       </div>
     </div>

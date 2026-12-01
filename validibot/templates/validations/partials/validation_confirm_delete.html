@@ -14,9 +14,7 @@
       <div class="col-12 col-lg-6">
         <div class="card shadow-sm border-danger">
           <div class="card-header text-bg-danger">
-            <h1 class="h5 mb-0">
-              {% trans "Confirm deletion" %}
-            </h1>
+            <h1 class="h5 mb-0">{% trans "Confirm deletion" %}</h1>
           </div>
           <div class="card-body">
             <p class="mb-4">
@@ -29,9 +27,7 @@
               <div class="d-flex justify-content-end gap-2">
                 <a class="btn btn-secondary"
                    href="{% url 'validations:validation_detail' object.pk %}">{% trans "Cancel" %}</a>
-                <button type="submit" class="btn btn-danger">
-                  {% trans "Delete" %}
-                </button>
+                <button type="submit" class="btn btn-danger">{% trans "Delete" %}</button>
               </div>
             </form>
           </div>

@@ -2086,7 +2086,14 @@ class BackupRestoreRecipeShapeTests(SimpleTestCase):
         text = self.DJANGO_DOCKERFILE.read_text(encoding="utf-8")
         # Look for zstd in any apt-get install RUN block in the runtime
         # stage. We don't pin the exact line number because that drifts.
-        runtime_section = text.split("FROM python:3.13-slim-bookworm", 1)[-1]
+        # The runtime stage is the only one built from the official
+        # ``python:`` image (the builder uses the uv image), so splitting on
+        # that prefix isolates it without hardcoding a Python version. A
+        # version-specific marker would silently match nothing after a base
+        # image bump, and ``split()[-1]`` would then search the whole file.
+        marker = "FROM python:"
+        assert marker in text, "runtime stage marker not found in Dockerfile"
+        runtime_section = text.split(marker, 1)[-1]
         assert "zstd" in runtime_section, (
             "compose/production/django/Dockerfile runtime stage must "
             "install zstd. Without it ``tar --zstd`` inside the web "

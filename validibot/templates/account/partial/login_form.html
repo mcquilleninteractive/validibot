@@ -13,9 +13,7 @@
   {% if form.non_field_errors %}
     <div class="alert alert-danger mb-3">
       {% for error in form.non_field_errors %}
-        <p class="mb-0">
-          {{ error }}
-        </p>
+        <p class="mb-0">{{ error }}</p>
       {% endfor %}
     </div>
   {% endif %}
@@ -23,7 +21,7 @@
     Render all form fields except captcha (rendered separately at the end).
   {% endcomment %}
   {% for field in form %}
-    {% if field.name != 'captcha' %}
+    {% if field.name != "captcha" %}
       {{ field|as_crispy_field }}
     {% endif %}
   {% endfor %}
@@ -35,9 +33,7 @@
     <div class="mb-3">
       {{ form.captcha }}
       {% if form.captcha.errors %}
-        <div class="text-danger small mt-1">
-          {{ form.captcha.errors.0 }}
-        </div>
+        <div class="text-danger small mt-1">{{ form.captcha.errors.0 }}</div>
       {% endif %}
     </div>
   {% endif %}

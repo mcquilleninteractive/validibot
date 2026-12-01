@@ -18,8 +18,7 @@
 
 {% block body %}
   {% if settings %}
-    <div id="redoc-container">
-    </div>
+    <div id="redoc-container"></div>
 
     <script src="{{ redoc_standalone }}" nonce="{{ request.csp_nonce }}"></script>
 
@@ -40,8 +39,7 @@
       Redoc.init("{{ schema_url }}", redocSettings, document.getElementById('redoc-container'));
     </script>
   {% else %}
-    <div id="redoc-container">
-    </div>
+    <div id="redoc-container"></div>
     <script src="{{ redoc_standalone }}" nonce="{{ request.csp_nonce }}"></script>
     <script nonce="{{ request.csp_nonce }}">
       Redoc.init("{{ schema_url }}", {

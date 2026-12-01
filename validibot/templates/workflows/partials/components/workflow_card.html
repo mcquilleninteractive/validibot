@@ -71,9 +71,7 @@
   </div>
   <div class="card-body d-flex flex-column">
     <dl class="card-data-item">
-      <dt>
-        {% trans "Status" %}:
-      </dt>
+      <dt>{% trans "Status" %}:</dt>
       <dd class="value">
         {% if workflow.is_archived %}
           <span class="badge text-bg-warning">{% trans "Archived" %}</span>
@@ -85,9 +83,7 @@
       </dd>
     </dl>
     <dl class="card-data-item">
-      <dt>
-        {% trans "Project" %}:
-      </dt>
+      <dt>{% trans "Project" %}:</dt>
       <dd>
         {% if workflow.project %}
           <span class="badge rounded-pill border border-1 workflow-project-badge"
@@ -99,25 +95,19 @@
       </dd>
     </dl>
     <dl class="card-data-item">
-      <dt>
-        {% trans "Slug" %}:
-      </dt>
+      <dt>{% trans "Slug" %}:</dt>
       <dd class="value">
         {{ workflow.slug }}
       </dd>
     </dl>
     <dl class="card-data-item workflow-version-data-item">
-      <dt>
-        {% trans "Versions" %}:
-      </dt>
+      <dt>{% trans "Versions" %}:</dt>
       <dd>
         {% include "workflows/partials/components/workflow_version_badges.html" with workflow=workflow %}
       </dd>
     </dl>
     <dl class="card-data-item">
-      <dt>
-        {% trans "Updated" %}:
-      </dt>
+      <dt>{% trans "Updated" %}:</dt>
       <dd>
         {{ workflow.modified|date:"M j, Y" }}
       </dd>

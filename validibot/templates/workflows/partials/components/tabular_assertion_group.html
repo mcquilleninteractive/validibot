@@ -6,9 +6,7 @@
   <div class="assertion-group-panel">
     <div class="d-flex align-items-start justify-content-between gap-3 mb-3">
       <div>
-        <h3 id="tabular-assertion-{{ stage }}-heading" class="h6 mb-1">
-          {{ label }}
-        </h3>
+        <h3 id="tabular-assertion-{{ stage }}-heading" class="h6 mb-1">{{ label }}</h3>
         <p class="small text-muted mb-0">{{ description }}</p>
       </div>
       {% if can_manage_assertions %}
@@ -34,16 +32,14 @@
     {% if assertions %}
       <div class="tabular-assertion-list d-flex flex-column">
         {% for assertion in assertions %}
-          {% include 'workflows/partials/components/assertion_step.html' with assertion=assertion run_stage=stage %}
+          {% include "workflows/partials/components/assertion_step.html" with assertion=assertion run_stage=stage %}
           {% if not forloop.last %}
-            {% include 'workflows/partials/components/assertion_add_connector.html' with line_only=True %}
+            {% include "workflows/partials/components/assertion_add_connector.html" with line_only=True %}
           {% endif %}
         {% endfor %}
       </div>
     {% else %}
-      <p class="assertion-group-empty text-muted mb-0">
-        {% trans "No assertions in this stage yet." %}
-      </p>
+      <p class="assertion-group-empty text-muted mb-0">{% trans "No assertions in this stage yet." %}</p>
     {% endif %}
   </div>
 </section>

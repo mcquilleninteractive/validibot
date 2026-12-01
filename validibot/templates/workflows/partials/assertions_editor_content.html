@@ -34,33 +34,33 @@ Context:
                 has-validator-flow
               {% endif %}">
     {% if validator_operation and not uses_io_stages %}
-      {% include 'workflows/partials/components/validator_operation_card.html' with operation=validator_operation show_tabular_settings=uses_tabular_stages %}
+      {% include "workflows/partials/components/validator_operation_card.html" with operation=validator_operation show_tabular_settings=uses_tabular_stages %}
       {% if uses_tabular_stages %}
-        {% include 'workflows/partials/components/assertion_add_connector.html' with line_only=True stage_line=True %}
+        {% include "workflows/partials/components/assertion_add_connector.html" with line_only=True stage_line=True %}
       {% elif can_manage_assertions and supports_assertions %}
         {% if assertions %}
-          {% include 'workflows/partials/components/assertion_add_connector.html' with line_only=True %}
+          {% include "workflows/partials/components/assertion_add_connector.html" with line_only=True %}
         {% else %}
-          {% include 'workflows/partials/components/assertion_add_connector.html' %}
+          {% include "workflows/partials/components/assertion_add_connector.html" %}
         {% endif %}
       {% endif %}
     {% endif %}
     {% if supports_assertions %}
       {% if validator_default_assertions_count %}
-        {% include 'workflows/partials/components/default_assertions_card.html' with default_assertions_count=validator_default_assertions_count %}
+        {% include "workflows/partials/components/default_assertions_card.html" with default_assertions_count=validator_default_assertions_count %}
       {% endif %}
       {% if uses_tabular_stages %}
-        {% include 'workflows/partials/components/tabular_assertion_group.html' with stage="dataset" label=_("Dataset assertions") add_label=_("Add dataset assertion") description=_("Run once against dataset metadata such as row count and column names.") assertions=tabular_assertion_groups.dataset %}
-        {% include 'workflows/partials/components/assertion_add_connector.html' with line_only=True stage_line=True %}
-        {% include 'workflows/partials/components/tabular_assertion_group.html' with stage="row" label=_("Row assertions") add_label=_("Add row assertion") description=_("Run against each row and aggregate failures into bounded findings.") assertions=tabular_assertion_groups.row %}
-        {% include 'workflows/partials/components/assertion_add_connector.html' with line_only=True stage_line=True %}
-        {% include 'workflows/partials/components/tabular_assertion_group.html' with stage="column" label=_("Column assertions") add_label=_("Add column assertion") description=_("Run once against typed aggregates such as null ratio, distinct count, range, and sum.") assertions=tabular_assertion_groups.column %}
+        {% include "workflows/partials/components/tabular_assertion_group.html" with stage="dataset" label=_("Dataset assertions") add_label=_("Add dataset assertion") description=_("Run once against dataset metadata such as row count and column names.") assertions=tabular_assertion_groups.dataset %}
+        {% include "workflows/partials/components/assertion_add_connector.html" with line_only=True stage_line=True %}
+        {% include "workflows/partials/components/tabular_assertion_group.html" with stage="row" label=_("Row assertions") add_label=_("Add row assertion") description=_("Run against each row and aggregate failures into bounded findings.") assertions=tabular_assertion_groups.row %}
+        {% include "workflows/partials/components/assertion_add_connector.html" with line_only=True stage_line=True %}
+        {% include "workflows/partials/components/tabular_assertion_group.html" with stage="column" label=_("Column assertions") add_label=_("Add column assertion") description=_("Run once against typed aggregates such as null ratio, distinct count, range, and sum.") assertions=tabular_assertion_groups.column %}
       {% elif uses_io_stages %}
-        {% include 'workflows/partials/components/assertion_group.html' with stage="input" label=_("Input assertions") assertions=assertion_groups.input empty_label=_("No input assertions yet.") %}
+        {% include "workflows/partials/components/assertion_group.html" with stage="input" label=_("Input assertions") assertions=assertion_groups.input empty_label=_("No input assertions yet.") %}
         <div class="validator-process-divider">
           <span class="validator-process-chip">{{ validator.processor_name|default:_("Validator process") }}</span>
         </div>
-        {% include 'workflows/partials/components/assertion_group.html' with stage="output" label=_("Output assertions") assertions=assertion_groups.output empty_label=_("No output assertions yet.") %}
+        {% include "workflows/partials/components/assertion_group.html" with stage="output" label=_("Output assertions") assertions=assertion_groups.output empty_label=_("No output assertions yet.") %}
         {% if validator.validation_type == "SHACL" and assertion_groups.output %}
           {% comment %}
             SHACL runs graph (SPARQL) checks in one isolated pass, then
@@ -74,25 +74,23 @@ Context:
       {% else %}
         {% if assertions %}
           {% for assertion in assertions %}
-            {% include 'workflows/partials/components/assertion_step.html' %}
+            {% include "workflows/partials/components/assertion_step.html" %}
             {% if can_manage_assertions %}
               {% if forloop.last %}
-                {% include 'workflows/partials/components/assertion_add_connector.html' %}
+                {% include "workflows/partials/components/assertion_add_connector.html" %}
               {% else %}
-                {% include 'workflows/partials/components/assertion_add_connector.html' with line_only=True %}
+                {% include "workflows/partials/components/assertion_add_connector.html" with line_only=True %}
               {% endif %}
             {% endif %}
           {% endfor %}
         {% else %}
           {% if not validator_operation %}
-            {% include 'workflows/partials/components/empty_assertions.html' %}
+            {% include "workflows/partials/components/empty_assertions.html" %}
           {% endif %}
         {% endif %}
       {% endif %}
     {% elif not validator_operation %}
-      <div class="alert alert-info">
-        {% trans "This validator does not support assertions." %}
-      </div>
+      <div class="alert alert-info">{% trans "This validator does not support assertions." %}</div>
     {% endif %}
   </div>
 </div>

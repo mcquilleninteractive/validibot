@@ -24,9 +24,7 @@
       <div class="col-12 col-lg-6">
         <form method="post" novalidate>
           <div class="card app-card">
-            <div class="card-header">
-              {% trans "User Properties" %}
-            </div>
+            <div class="card-header">{% trans "User Properties" %}</div>
             <div class="card-body">
               {% csrf_token %}
               {% include "core/partial/_form_errors_summary.html" %}
@@ -53,9 +51,7 @@
               {% endif %}
               <span class="form-label fw-semibold d-block mb-2">{{ form.fields.roles.label }}</span>
               {% include "users/partials/role_checkbox_list.html" with role_options=form.role_options field_name="roles" %}
-              <p class="form-text small text-muted mt-2">
-                {{ form.fields.roles.help_text }}
-              </p>
+              <p class="form-text small text-muted mt-2">{{ form.fields.roles.help_text }}</p>
             </div>
             <div class="card-footer">
               <div class="d-flex justify-content-between align-items-center gap-2">
@@ -69,9 +65,7 @@
                 {% endif %}
                 <div class="d-flex justify-content-end gap-2">
                   <a class="btn btn-secondary" href="{% org_url 'members:member_list' %}">{% trans "Cancel" %}</a>
-                  <button type="submit" class="btn btn-secondary">
-                    {% trans "Save" %}
-                  </button>
+                  <button type="submit" class="btn btn-secondary">{% trans "Save" %}</button>
                 </div>
               </div>
             </div>
@@ -109,83 +103,43 @@
               <table class="table table-sm align-middle mb-0">
                 <thead>
                   <tr>
-                    <th style="min-width: 12rem;">
-                      {% trans "Role" %}
-                    </th>
-                    <th>
-                      {% trans "Includes automatically" %}
-                    </th>
-                    <th>
-                      {% trans "Best for" %}
-                    </th>
+                    <th style="min-width: 12rem;">{% trans "Role" %}</th>
+                    <th>{% trans "Includes automatically" %}</th>
+                    <th>{% trans "Best for" %}</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td class="fw-semibold">
-                      {% trans "Admin" %}
-                    </td>
+                    <td class="fw-semibold">{% trans "Admin" %}</td>
                     <td>
                       {% trans "Author, Executor, Validation Results Viewer, Analytics Viewer, Workflow Viewer" %}
                     </td>
-                    <td>
-                      {% trans "Full control of org settings, members, and content" %}
-                    </td>
+                    <td>{% trans "Full control of org settings, members, and content" %}</td>
                   </tr>
                   <tr>
-                    <td class="fw-semibold">
-                      {% trans "Author" %}
-                    </td>
-                    <td>
-                      {% trans "Executor, Validation Results Viewer, Analytics Viewer, Workflow Viewer" %}
-                    </td>
-                    <td>
-                      {% trans "Building and maintaining workflows/validators" %}
-                    </td>
+                    <td class="fw-semibold">{% trans "Author" %}</td>
+                    <td>{% trans "Executor, Validation Results Viewer, Analytics Viewer, Workflow Viewer" %}</td>
+                    <td>{% trans "Building and maintaining workflows/validators" %}</td>
                   </tr>
                   <tr>
-                    <td class="fw-semibold">
-                      {% trans "Executor" %}
-                    </td>
-                    <td>
-                      {% trans "Workflow Viewer" %}
-                    </td>
-                    <td>
-                      {% trans "Running validations and seeing their own runs" %}
-                    </td>
+                    <td class="fw-semibold">{% trans "Executor" %}</td>
+                    <td>{% trans "Workflow Viewer" %}</td>
+                    <td>{% trans "Running validations and seeing their own runs" %}</td>
                   </tr>
                   <tr>
-                    <td class="fw-semibold">
-                      {% trans "Analytics Viewer" %}
-                    </td>
-                    <td>
-                      {% trans "None (view dashboards only)" %}
-                    </td>
-                    <td>
-                      {% trans "Stakeholders who need dashboards without edit/run access" %}
-                    </td>
+                    <td class="fw-semibold">{% trans "Analytics Viewer" %}</td>
+                    <td>{% trans "None (view dashboards only)" %}</td>
+                    <td>{% trans "Stakeholders who need dashboards without edit/run access" %}</td>
                   </tr>
                   <tr>
-                    <td class="fw-semibold">
-                      {% trans "Workflow Viewer" %}
-                    </td>
-                    <td>
-                      {% trans "None (read-only workflows)" %}
-                    </td>
-                    <td>
-                      {% trans "Visibility into workflows without edit or run rights" %}
-                    </td>
+                    <td class="fw-semibold">{% trans "Workflow Viewer" %}</td>
+                    <td>{% trans "None (read-only workflows)" %}</td>
+                    <td>{% trans "Visibility into workflows without edit or run rights" %}</td>
                   </tr>
                   <tr>
-                    <td class="fw-semibold">
-                      {% trans "Validation Results Viewer" %}
-                    </td>
-                    <td>
-                      {% trans "None (view validation results org-wide)" %}
-                    </td>
-                    <td>
-                      {% trans "Reviewers who inspect validation findings" %}
-                    </td>
+                    <td class="fw-semibold">{% trans "Validation Results Viewer" %}</td>
+                    <td>{% trans "None (view validation results org-wide)" %}</td>
+                    <td>{% trans "Reviewers who inspect validation findings" %}</td>
                   </tr>
                 </tbody>
               </table>

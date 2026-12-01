@@ -23,17 +23,15 @@ to launch the workflow.
             <div class="card border-0 shadow-sm">
               <div class="card-body p-3 validation-steps-card">
                 <div class="row">
-                  <div class="col-12 col-lg-7 d-flex flex-column ">
+                  <div class="col-12 col-lg-7 d-flex flex-column">
                     <div class="ps-3">
                       <div class="text-muted fw-semibold mb-1 small">
                         {% trans "Validibot Workflow Information" %}
                       </div>
-                      <h1 class="display-6 fw-semibold mb-2">
-                        {{ workflow.name }}
-                      </h1>
+                      <h1 class="display-6 fw-semibold mb-2">{{ workflow.name }}</h1>
                     </div>
                   </div>
-                  <div class="col-12 col-lg-5 d-flex flex-column justify-content-center ">
+                  <div class="col-12 col-lg-5 d-flex flex-column justify-content-center">
                     <div class="mb-2">
                       {% if request.user.is_authenticated %}
                         {% if user_has_access %}
@@ -65,21 +63,16 @@ to launch the workflow.
         <div class="row">
           <div class="col-12 col-lg-7 order-2 order-lg-1">
             <div class="card app-card public-steps-card mt-4">
-              <div class="card-header">
-                {% trans "Workflow Validation Steps" %}
-              </div>
+              <div class="card-header">{% trans "Workflow Validation Steps" %}</div>
               <div class="card-body p-4 p-lg-5">
                 {% if steps %}
                   {% for step in steps %}
-                    {% include 'workflows/partials/components/public_step_card.html' %}
+                    {% include "workflows/partials/components/public_step_card.html" %}
                   {% endfor %}
                   <div class="workflow-step-connector workflow-step-connector--terminal"
                        aria-hidden="true">
-                    <div class="workflow-step-dotted-line">
-                    </div>
-                    <div class="workflow-step-complete-pill">
-                      {% trans "Workflow complete" %}
-                    </div>
+                    <div class="workflow-step-dotted-line"></div>
+                    <div class="workflow-step-complete-pill">{% trans "Workflow complete" %}</div>
                   </div>
                 {% else %}
                   {# show a 'no steps' message on the blue background #}
@@ -91,10 +84,8 @@ to launch the workflow.
             </div>
           </div>
           <div class="col-12 col-lg-5 order-1 order-lg-2">
-            <div class="card app-card public-details-card mt-4 ">
-              <div class="card-header">
-                {% trans "Workflow Details" %}
-              </div>
+            <div class="card app-card public-details-card mt-4">
+              <div class="card-header">{% trans "Workflow Details" %}</div>
               {% if workflow.has_featured_image %}
                 <div class="ratio ratio-21x9 bg-body-tertiary card-image">
                   <img src="{{ workflow.get_featured_image_url }}"
@@ -102,36 +93,26 @@ to launch the workflow.
                        class="object-fit-cover w-100 h-100" />
                 </div>
               {% endif %}
-              <div class="card-body ">
+              <div class="card-body">
                 <div class="p-1 mb-3">
                   <dl class="row small mb-0">
-                    <dt class="col-sm-5 text-uppercase text-muted fw-semibold">
-                      {% trans "Created" %}
-                    </dt>
+                    <dt class="col-sm-5 text-uppercase text-muted fw-semibold">{% trans "Created" %}</dt>
                     <dd class="col-sm-7">
                       {{ workflow.created|date:"M j, Y" }} · {{ workflow.created|naturaltime }}
                     </dd>
-                    <dt class="col-sm-5 text-uppercase text-muted fw-semibold">
-                      {% trans "Updated" %}
-                    </dt>
+                    <dt class="col-sm-5 text-uppercase text-muted fw-semibold">{% trans "Updated" %}</dt>
                     <dd class="col-sm-7">
                       {{ workflow.modified|date:"M j, Y" }} · {{ workflow.modified|naturaltime }}
                     </dd>
-                    <dt class="col-sm-5 text-uppercase text-muted fw-semibold">
-                      {% trans "UUID" %}
-                    </dt>
+                    <dt class="col-sm-5 text-uppercase text-muted fw-semibold">{% trans "UUID" %}</dt>
                     <dd class="col-sm-7">
                       <code>{{ workflow.uuid }}</code>
                     </dd>
-                    <dt class="col-sm-5 text-uppercase text-muted fw-semibold">
-                      {% trans "Slug" %}
-                    </dt>
+                    <dt class="col-sm-5 text-uppercase text-muted fw-semibold">{% trans "Slug" %}</dt>
                     <dd class="col-sm-7">
                       <code>{{ workflow.slug }}</code>
                     </dd>
-                    <dt class="col-sm-5 text-uppercase text-muted fw-semibold">
-                      {% trans "File types" %}
-                    </dt>
+                    <dt class="col-sm-5 text-uppercase text-muted fw-semibold">{% trans "File types" %}</dt>
                     <dd class="col-sm-7">
                       {{ workflow.allowed_file_type_labels|join:", " }}
                     </dd>
@@ -141,9 +122,7 @@ to launch the workflow.
                   <div class="col-sm-5 text-uppercase text-muted fw-semibold mb-2 description-header">
                     {% trans "Description" %}
                   </div>
-                  <div class="markdown-content description-text">
-                    {{ public_info.get_html_content|safe }}
-                  </div>
+                  <div class="markdown-content description-text">{{ public_info.get_html_content|safe }}</div>
                 {% endif %}
               </div>
             </div>
@@ -154,9 +133,7 @@ to launch the workflow.
           <div class="row mt-4">
             <div class="col-12">
               <div class="card app-card">
-                <div class="card-header">
-                  {% trans "Input requirements" %}
-                </div>
+                <div class="card-header">{% trans "Input requirements" %}</div>
                 <div class="card-body">
                   <p class="text-muted small mb-3">
                     {% trans "This workflow accepts structured JSON input with the following fields." %}
@@ -165,21 +142,11 @@ to launch the workflow.
                     <table class="table table-sm align-middle">
                       <thead>
                         <tr>
-                          <th>
-                            {% trans "Field" %}
-                          </th>
-                          <th>
-                            {% trans "Type" %}
-                          </th>
-                          <th>
-                            {% trans "Status" %}
-                          </th>
-                          <th>
-                            {% trans "Constraints" %}
-                          </th>
-                          <th>
-                            {% trans "Default" %}
-                          </th>
+                          <th>{% trans "Field" %}</th>
+                          <th>{% trans "Type" %}</th>
+                          <th>{% trans "Status" %}</th>
+                          <th>{% trans "Constraints" %}</th>
+                          <th>{% trans "Default" %}</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -242,9 +209,7 @@ to launch the workflow.
           <div class="row mt-4">
             <div class="col-12">
               <div class="card app-card">
-                <div class="card-header">
-                  {% trans "Constants" %}
-                </div>
+                <div class="card-header">{% trans "Constants" %}</div>
                 <div class="card-body">
                   <p class="text-muted small mb-3">
                     {% trans "This workflow checks submissions against these fixed, named values." %}
@@ -253,18 +218,10 @@ to launch the workflow.
                     <table class="table table-sm align-middle">
                       <thead>
                         <tr>
-                          <th>
-                            {% trans "Constant" %}
-                          </th>
-                          <th>
-                            {% trans "Type" %}
-                          </th>
-                          <th>
-                            {% trans "Value" %}
-                          </th>
-                          <th>
-                            {% trans "Description" %}
-                          </th>
+                          <th>{% trans "Constant" %}</th>
+                          <th>{% trans "Type" %}</th>
+                          <th>{% trans "Value" %}</th>
+                          <th>{% trans "Description" %}</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -273,9 +230,7 @@ to launch the workflow.
                             <td>
                               <code>c.{{ c.name }}</code>
                             </td>
-                            <td>
-                              {{ c.get_data_type_display }}
-                            </td>
+                            <td>{{ c.get_data_type_display }}</td>
                             <td>
                               <code>{{ c.display_value }}</code>
                             </td>

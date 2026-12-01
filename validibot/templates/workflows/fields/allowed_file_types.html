@@ -28,40 +28,40 @@
             <span class="asteriskField">*</span>
           {% endif %}
         </legend>
-      {% endif %}
+    {% endif %}
 
-      <div {% if field_class %} class="{{ field_class }}"{% endif %}>
-        {% for group, options, index in field|optgroups %}
-          {% if group %}
-            <strong>{{ group }}</strong>
-          {% endif %}
-          {% for option in options %}
-            <div class="form-check workflow-file-type-option">
-              <input type="{{ option.type }}"
-                     class="form-check-input
-                            {% if field.errors %}
-                              is-invalid
-                            {% endif %}"
-                     name="{{ field.html_name }}"
-                     value="{{ option.value|unlocalize }}"
-                     {% include "bootstrap5/layout/attrs.html" with widget=option %} />
-              <label class="form-check-label workflow-file-type-option__label"
-                     {% if option.attrs.id %}
-                       for="{{ option.attrs.id }}"
-                     {% endif %}>
-                <span class="workflow-file-type-option__name">{{ option.label.name }}</span>
-                {% if option.label.examples %}
-                  <span class="workflow-file-type-option__examples">{{ option.label.examples }}</span>
-                {% endif %}
-              </label>
-            </div>
-          {% endfor %}
+    <div {% if field_class %} class="{{ field_class }}"{% endif %}>
+      {% for group, options, index in field|optgroups %}
+        {% if group %}
+          <strong>{{ group }}</strong>
+        {% endif %}
+        {% for option in options %}
+          <div class="form-check workflow-file-type-option">
+            <input type="{{ option.type }}"
+                   class="form-check-input
+                          {% if field.errors %}
+                            is-invalid
+                          {% endif %}"
+                   name="{{ field.html_name }}"
+                   value="{{ option.value|unlocalize }}"
+                   {% include "bootstrap5/layout/attrs.html" with widget=option %} />
+            <label class="form-check-label workflow-file-type-option__label"
+                   {% if option.attrs.id %}
+                     for="{{ option.attrs.id }}"
+                   {% endif %}>
+              <span class="workflow-file-type-option__name">{{ option.label.name }}</span>
+              {% if option.label.examples %}
+                <span class="workflow-file-type-option__examples">{{ option.label.examples }}</span>
+              {% endif %}
+            </label>
+          </div>
         {% endfor %}
-      </div>
+      {% endfor %}
+    </div>
 
-      {% include "bootstrap5/layout/help_text_and_errors.html" %}
+    {% include "bootstrap5/layout/help_text_and_errors.html" %}
 
-      {% if field.label and form_show_labels %}
+    {% if field.label and form_show_labels %}
       </fieldset>
     {% endif %}
   </div>

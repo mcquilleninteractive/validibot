@@ -15,9 +15,7 @@
 {% endblock mainclass %}
 {% block content %}
   <div class="d-flex flex-column align-items-center text-center">
-    <div class="error-message">
-      {% trans "ERROR 403. Forbidden." %}
-    </div>
+    <div class="error-message">{% trans "ERROR 403. Forbidden." %}</div>
     <figure class="text-center">
       <img src="{% static 'images/robot_scene_403.png' %}"
            alt="{% trans 'Validibot robot standing beside a no-entry door.' %}"
@@ -26,12 +24,8 @@
            height="1024" />
     </figure>
     <div class="mt-4">
-      <h3>
-        {% trans "Access forbidden." %}
-      </h3>
-      <p>
-        {% trans "Sorry, you're not allowed to access this page." %}
-      </p>
+      <h3>{% trans "Access forbidden." %}</h3>
+      <p>{% trans "Sorry, you're not allowed to access this page." %}</p>
     </div>
   </div>
 {% endblock content %}

@@ -25,14 +25,11 @@ Context:
       hx-target="#step-io-edit-modal-content"
       hx-swap="innerHTML">
   <div class="modal-header">
-    <h5 class="modal-title">
-      {{ modal_title|default:_("Edit Validator Input") }}
-    </h5>
+    <h5 class="modal-title">{{ modal_title|default:_("Edit Validator Input") }}</h5>
     <button type="button"
             class="btn-close"
             data-bs-dismiss="modal"
-            aria-label="{% trans 'Close' %}">
-    </button>
+            aria-label="{% trans 'Close' %}"></button>
   </div>
   <div class="modal-body">
     {% csrf_token %}
@@ -43,17 +40,13 @@ Context:
       </div>
     {% endif %}
     <fieldset>
-      <legend class="small text-muted mb-2">
-        {% trans "Definition" %}
-      </legend>
+      <legend class="small text-muted mb-2">{% trans "Definition" %}</legend>
       <div class="mb-2 d-flex align-items-baseline gap-2">
         <i class="bi bi-info-circle text-muted small"
            data-bs-toggle="tooltip"
            data-bs-placement="top"
            title="{% trans 'The unique identifier used in CEL assertions and the validation engine.' %}"></i>
-        <label class="form-label small mb-0 text-nowrap">
-          {% trans "Contract Key" %}:
-        </label>
+        <label class="form-label small mb-0 text-nowrap">{% trans "Contract Key" %}:</label>
         {% spaceless %}
           <code class="small">
             {% if io_definition.direction == "output" %}
@@ -68,9 +61,7 @@ Context:
              data-bs-toggle="tooltip"
              data-bs-placement="top"
              title="{% trans 'The original variable name in the simulation model (e.g., FMU variable name). May differ from the contract key.' %}"></i>
-          <label class="form-label small mb-0 text-nowrap">
-            {% trans "Native Name" %}:
-          </label>
+          <label class="form-label small mb-0 text-nowrap">{% trans "Native Name" %}:</label>
           <code class="small">{{ io_definition.native_name }}</code>
         </div>
       {% endif %}
@@ -80,39 +71,25 @@ Context:
              data-bs-toggle="tooltip"
              data-bs-placement="top"
              title="{% trans 'How this step input obtains its value: from a path in the submission data (Payload Path) or via an internal extraction mechanism (Internal).' %}"></i>
-          <label class="form-label small mb-0 text-nowrap">
-            {% trans "Source" %}:
-          </label>
-          <span class="badge bg-secondary-subtle text-secondary-emphasis small">
-            {{ source_kind_display }}
-          </span>
+          <label class="form-label small mb-0 text-nowrap">{% trans "Source" %}:</label>
+          <span class="badge bg-secondary-subtle text-secondary-emphasis small">{{ source_kind_display }}</span>
         </div>
       {% endif %}
       <div class="row mt-2">
-        <div class="col-12 mb-2">
-          {{ form.label|as_crispy_field }}
-        </div>
-        <div class="col-12 mb-2">
-          {{ form.description|as_crispy_field }}
-        </div>
-        <div class="col-6 mb-2">
-          {{ form.unit|as_crispy_field }}
-        </div>
+        <div class="col-12 mb-2">{{ form.label|as_crispy_field }}</div>
+        <div class="col-12 mb-2">{{ form.description|as_crispy_field }}</div>
+        <div class="col-6 mb-2">{{ form.unit|as_crispy_field }}</div>
       </div>
     </fieldset>
     <fieldset class="mt-3">
       {% if is_artifact_input %}
-        <legend class="small text-muted mb-2">
-          {% trans "File source" %}
-        </legend>
+        <legend class="small text-muted mb-2">{% trans "File source" %}</legend>
         <p class="small text-muted">
           {% trans "Choose the submitted file or one compatible file produced by an earlier workflow step." %}
         </p>
         {{ form.binding_revision }}
         <div class="mb-3">{{ form.file_source|as_crispy_field }}</div>
-        <div class="mb-2" data-earlier-step-output-field>
-          {{ form.earlier_step_output|as_crispy_field }}
-        </div>
+        <div class="mb-2" data-earlier-step-output-field>{{ form.earlier_step_output|as_crispy_field }}</div>
       {% else %}
         {% if not is_path_editable %}
           <div class="alert alert-secondary small mb-3">
@@ -127,18 +104,13 @@ Context:
             {% if source_path_suggestions %}
               <datalist id="source-path-suggestions">
                 {% for s in source_path_suggestions %}
-                  <option value="{{ s.value }}" label="{{ s.label }}">
-                  </option>
+                  <option value="{{ s.value }}" label="{{ s.label }}"></option>
                 {% endfor %}
               </datalist>
             {% endif %}
           </div>
-          <div class="col-12 mb-2">
-            {{ form.default_value|as_crispy_field }}
-          </div>
-          <div class="col-12 mb-2">
-            {{ form.is_required|as_crispy_field }}
-          </div>
+          <div class="col-12 mb-2">{{ form.default_value|as_crispy_field }}</div>
+          <div class="col-12 mb-2">{{ form.is_required|as_crispy_field }}</div>
         </div>
       {% endif %}
     </fieldset>
@@ -149,9 +121,7 @@ Context:
             data-bs-dismiss="modal">
       {% trans "Cancel" %}
     </button>
-    <button type="submit" class="btn btn-primary action-button">
-      {% trans "Save" %}
-    </button>
+    <button type="submit" class="btn btn-primary action-button">{% trans "Save" %}</button>
   </div>
 </form>
 <script nonce="{{ CSP_NONCE }}">

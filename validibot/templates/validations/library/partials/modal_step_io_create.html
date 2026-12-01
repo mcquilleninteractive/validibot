@@ -14,14 +14,11 @@
     <div class="modal-dialog modal-xl modal-dialog-scrollable">
       <div class="modal-content" id="{{ modal_id }}-content">
         <div class="modal-header">
-          <h5 class="modal-title" id="{{ modal_id }}-label">
-            {{ modal_title }}
-          </h5>
+          <h5 class="modal-title" id="{{ modal_id }}-label">{{ modal_title }}</h5>
           <button type="button"
                   class="btn-close"
                   data-bs-dismiss="modal"
-                  aria-label="{% trans 'Close' %}">
-          </button>
+                  aria-label="{% trans 'Close' %}"></button>
         </div>
         <form hx-post="{% org_url 'validations:validator_step_io_create' pk=validator.id %}"
               hx-target="#{{ modal_id }}-content"
@@ -30,14 +27,10 @@
           <div class="modal-body overflow-auto">
             {% csrf_token %}
             {% if modal_form.non_field_errors %}
-              <div class="alert alert-danger">
-                {{ modal_form.non_field_errors }}
-              </div>
+              <div class="alert alert-danger">{{ modal_form.non_field_errors }}</div>
             {% endif %}
             {% if help_text %}
-              <p class="text-muted small mb-2">
-                {{ help_text }}
-              </p>
+              <p class="text-muted small mb-2">{{ help_text }}</p>
             {% endif %}
             {{ modal_form|crispy }}
           </div>
@@ -47,9 +40,7 @@
                     data-bs-dismiss="modal">
               {% trans "Cancel" %}
             </button>
-            <button type="submit" class="btn btn-primary action-button">
-              {% trans "Save input/output" %}
-            </button>
+            <button type="submit" class="btn btn-primary action-button">{% trans "Save input/output" %}</button>
           </div>
         </form>
       </div>

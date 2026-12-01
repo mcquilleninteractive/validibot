@@ -31,13 +31,9 @@
         {% trans "Organization:" %} {{ invite.org.name }}
       {% endif %}
     </div>
-    <div class="text-muted small">
-      {{ notification.created_at|date:"Y-m-d H:i" }}
-    </div>
+    <div class="text-muted small">{{ notification.created_at|date:"Y-m-d H:i" }}</div>
     {% if notification.payload.message %}
-      <div class="mt-2 small">
-        {{ notification.payload.message }}
-      </div>
+      <div class="mt-2 small">{{ notification.payload.message }}</div>
     {% endif %}
   </div>
   <div class="d-flex gap-2 align-items-start">
@@ -54,9 +50,7 @@
             hx-target="closest .alert"
             hx-swap="outerHTML">
         {% csrf_token %}
-        <button type="submit" class="btn btn-sm btn-success">
-          {% trans "Accept" %}
-        </button>
+        <button type="submit" class="btn btn-sm btn-success">{% trans "Accept" %}</button>
       </form>
       {# Decline button #}
       <form method="post"
@@ -70,9 +64,7 @@
             hx-target="closest .alert"
             hx-swap="outerHTML">
         {% csrf_token %}
-        <button type="submit" class="btn btn-sm btn-secondary">
-          {% trans "Decline" %}
-        </button>
+        <button type="submit" class="btn btn-sm btn-secondary">{% trans "Decline" %}</button>
       </form>
     {% else %}
       <span class="badge
@@ -104,8 +96,7 @@
         <button type="submit"
                 class="btn-close"
                 aria-label="{% trans 'Dismiss' %}"
-                title="{% trans 'Dismiss notification' %}">
-        </button>
+                title="{% trans 'Dismiss notification' %}"></button>
       </form>
     {% elif notification and notification.dismissed_at %}
       <span class="text-muted small fst-italic">{% trans "(notification dismissed)" %}</span>

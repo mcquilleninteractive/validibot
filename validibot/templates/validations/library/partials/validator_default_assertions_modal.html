@@ -7,8 +7,7 @@
   <button type="button"
           class="btn-close"
           data-bs-dismiss="modal"
-          aria-label="{% trans 'Close' %}">
-  </button>
+          aria-label="{% trans 'Close' %}"></button>
 </div>
 <div class="modal-body">
   {% if validator_default_assertions %}
@@ -20,9 +19,7 @@
               <span class="badge text-bg-secondary">{{ assertion.get_assertion_type_display }}</span>
               <span class="badge text-bg-light text-dark">{% trans "Order" %}: {{ assertion.order }}</span>
             </div>
-            <div class="fw-semibold">
-              {{ assertion.message_template }}
-            </div>
+            <div class="fw-semibold">{{ assertion.message_template }}</div>
             <pre class="bg-light border rounded p-2 mb-0"><code>{{ assertion.cel_cache }}</code></pre>
             {% if assertion.target_io_definition %}
               <div class="d-flex flex-wrap gap-1 pt-1">
@@ -34,9 +31,7 @@
       {% endfor %}
     </div>
   {% else %}
-    <p class="text-muted mb-0">
-      {% trans "This validator has no default assertions." %}
-    </p>
+    <p class="text-muted mb-0">{% trans "This validator has no default assertions." %}</p>
   {% endif %}
 </div>
 <div class="modal-footer d-flex justify-content-between">

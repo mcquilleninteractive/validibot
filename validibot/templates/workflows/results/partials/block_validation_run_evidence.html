@@ -41,15 +41,11 @@
             {% endblocktrans %}
           </p>
           <dl class="validation-proof-metadata small mb-3">
-            <dt>
-              {% trans "Schema" %}
-            </dt>
+            <dt>{% trans "Schema" %}</dt>
             <dd class="font-monospace">
               {{ evidence_artifact.schema_version }}
             </dd>
-            <dt>
-              {% trans "SHA-256" %}
-            </dt>
+            <dt>{% trans "SHA-256" %}</dt>
             <dd class="font-monospace text-truncate"
                 title="{{ evidence_artifact.manifest_hash }}">
               {{ evidence_artifact.manifest_hash|slice:":16" }}…

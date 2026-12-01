@@ -6,34 +6,34 @@
     <div class="col-sm-10">
       <label for="{{ attrs.id }}">
         {% slot label %}
-      {% endslot %}
-    </label>
-  </div>
-  <textarea {% if attrs.required %}
-              required
-            {% endif %}
-            {% if attrs.rows %}
-              rows="{{ attrs.rows }}"
-            {% endif %}
-            {% if attrs.disabled %}
-              disabled
-            {% endif %}
-            {% if attrs.readonly %}
-              readonly
-            {% endif %}
-            {% if attrs.checked %}
-              checked
-            {% endif %}
-            {% if attrs.name %}
-              name="{{ attrs.name }}"
-            {% endif %}
-            {% if attrs.id %}
-              id="{{ attrs.id }}"
-            {% endif %}
-            {% if attrs.placeholder %}
-              placeholder="{{ attrs.placeholder }}"
-            {% endif %}
-            class="form-control">{% slot value %}{% endslot %}</textarea>
+{% endslot %}
+</label>
+</div>
+<textarea {% if attrs.required %}
+            required
+          {% endif %}
+          {% if attrs.rows %}
+            rows="{{ attrs.rows }}"
+          {% endif %}
+          {% if attrs.disabled %}
+            disabled
+          {% endif %}
+          {% if attrs.readonly %}
+            readonly
+          {% endif %}
+          {% if attrs.checked %}
+            checked
+          {% endif %}
+          {% if attrs.name %}
+            name="{{ attrs.name }}"
+          {% endif %}
+          {% if attrs.id %}
+            id="{{ attrs.id }}"
+          {% endif %}
+          {% if attrs.placeholder %}
+            placeholder="{{ attrs.placeholder }}"
+          {% endif %}
+          class="form-control">{% slot value %}{% endslot %}</textarea>
 </div>
 {% elif attrs.type == "radio" %}
 <div class="row mb-3">
@@ -67,17 +67,17 @@
              type="{{ attrs.type }}" />
       <label class="form-check-label" for="{{ attrs.id }}">
         {% slot label %}
-      {% endslot %}
-    </label>
+        {% endslot %}
+      </label>
+    </div>
   </div>
-</div>
 </div>
 {% else %}
 <div class="col-sm-10">
   <label for="{{ attrs.id }}">
     {% slot label %}
-  {% endslot %}
-</label>
+    {% endslot %}
+  </label>
 </div>
 <div class="col-sm-10">
   <input {% if attrs.required %}
@@ -110,7 +110,5 @@
 </div>
 {% endif %}
 {% if slots.help_text %}
-  <div class="form-text">
-    {% slot help_text %}{% endslot %}
-  </div>
+  <div class="form-text">{% slot help_text %}{% endslot %}</div>
 {% endif %}

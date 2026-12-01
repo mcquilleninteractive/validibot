@@ -18,31 +18,23 @@
   <div class="container-fluid d-flex flex-column h-100 flex-grow-1">
     <div class="app-content-header-bar row">
       <div class="app-content-header col-12">
-        <h1 class="app-page-title">
-          {% trans "Delete Custom Basic Validator" %}
-        </h1>
+        <h1 class="app-page-title">{% trans "Delete Custom Basic Validator" %}</h1>
       </div>
     </div>
     <div class="d-flex flex-column w-100 h-100 flex-grow-1 justify-content-center align-items-center">
       <form method="post" class="card shadow-sm mb-5">
         <div class="card app-card limit-width-card">
-          <div class="card-header">
-            {% trans "Delete Validator" %}
-          </div>
+          <div class="card-header">{% trans "Delete Validator" %}</div>
           <div class="card-body">
             {% csrf_token %}
             {% if form and form.non_field_errors %}
               <div class="alert alert-danger" role="alert">
                 {% for err in form.non_field_errors %}
-                  <div>
-                    {{ err }}
-                  </div>
+                  <div>{{ err }}</div>
                 {% endfor %}
               </div>
             {% elif error_message %}
-              <div class="alert alert-danger" role="alert">
-                {{ error_message }}
-              </div>
+              <div class="alert alert-danger" role="alert">{{ error_message }}</div>
             {% endif %}
             {% if can_delete %}
               <div class="d-flex flex-row mb-2">
@@ -55,13 +47,9 @@
             and its catalog entries for everyone in your organization.
               {% endblocktrans %}
               </p>
-              <p class="mb-0">
-                {% trans "Are you sure you want to continue?" %}
-              </p>
+              <p class="mb-0">{% trans "Are you sure you want to continue?" %}</p>
             {% else %}
-              <p class="mb-2">
-                {% trans "This validator cannot be deleted because it is still referenced by:" %}
-              </p>
+              <p class="mb-2">{% trans "This validator cannot be deleted because it is still referenced by:" %}</p>
               <ul class="list-group mb-0 blocker-list-group">
                 {% for blocker in delete_blockers %}
                   <li class="list-group-item d-flex justify-content-between align-items-center">
@@ -74,9 +62,7 @@
                     {% endif %}
                   </li>
                 {% empty %}
-                  <li class="list-group-item">
-                    {% trans "Unknown blocker" %}
-                  </li>
+                  <li class="list-group-item">{% trans "Unknown blocker" %}</li>
                 {% endfor %}
               </ul>
             {% endif %}

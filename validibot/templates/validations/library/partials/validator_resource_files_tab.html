@@ -12,7 +12,8 @@ Expected context:
 
 {% if can_manage_resource_files %}
   <div class="validator-detail-tab-toolbar">
-    <button class="btn btn-sm btn-secondary"
+    <button type="button"
+            class="btn btn-sm btn-secondary"
             data-bs-toggle="modal"
             data-bs-target="#modal-resource-file-create">
       <i class="bi bi-plus me-1"></i>{% trans "Add file" %}
@@ -24,22 +25,12 @@ Expected context:
     <table class="table table-sm align-middle table-hover">
       <thead>
         <tr>
-          <th class="text-muted small">
-            {% trans "Name" %}
-          </th>
-          <th class="text-muted small">
-            {% trans "Type" %}
-          </th>
-          <th class="text-muted small">
-            {% trans "Scope" %}
-          </th>
-          <th class="text-muted small text-center">
-            {% trans "Default" %}
-          </th>
+          <th class="text-muted small">{% trans "Name" %}</th>
+          <th class="text-muted small">{% trans "Type" %}</th>
+          <th class="text-muted small">{% trans "Scope" %}</th>
+          <th class="text-muted small text-center">{% trans "Default" %}</th>
           {% if can_manage_resource_files %}
-            <th class="text-muted small text-end">
-              {% trans "Actions" %}
-            </th>
+            <th class="text-muted small text-end">{% trans "Actions" %}</th>
           {% endif %}
         </tr>
       </thead>
@@ -55,9 +46,7 @@ Expected context:
                 <small class="text-muted">{{ rf.description|truncatewords:12 }}</small>
               {% endif %}
             </td>
-            <td class="text-muted small">
-              {{ rf.get_resource_type_display }}
-            </td>
+            <td class="text-muted small">{{ rf.get_resource_type_display }}</td>
             <td class="text-muted small">
               {% if rf.is_system %}
                 <span class="badge bg-light text-dark border">{% trans "System" %}</span>
@@ -76,13 +65,15 @@ Expected context:
                   <div class="btn-group btn-group-sm"
                        role="group"
                        aria-label="{% trans 'Resource file actions' %}">
-                    <button class="btn btn-secondary"
+                    <button type="button"
+                            class="btn btn-secondary"
                             data-bs-toggle="modal"
                             data-bs-target="#modal-resource-file-edit-{{ rf.id }}">
                       <i class="bi bi-pencil-square"></i>
                     </button>
                     {# djlint:off H037 #}
-                    <button class="btn btn-danger"
+                    <button type="button"
+                            class="btn btn-danger"
                             hx-post="{% org_url 'validations:resource_file_delete' pk=validator.pk rf_pk=rf.id %}"
                             hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
                             hx-confirm="{% blocktrans trimmed with name=rf.name %}
@@ -102,8 +93,6 @@ Expected context:
   </div>
 {% else %}
   <div class="my-5 w-100 text-center">
-    <p class="text-muted small">
-      {% trans "No resource files for this validator." %}
-    </p>
+    <p class="text-muted small">{% trans "No resource files for this validator." %}</p>
   </div>
 {% endif %}

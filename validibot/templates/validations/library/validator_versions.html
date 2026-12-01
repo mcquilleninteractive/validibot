@@ -23,26 +23,16 @@
       <table class="table table-sm align-middle">
         <thead>
           <tr>
-            <th class="text-muted small">
-              {% trans "Version" %}
-            </th>
-            <th class="text-muted small">
-              {% trans "Name" %}
-            </th>
-            <th class="text-muted small">
-              {% trans "Status" %}
-            </th>
-            <th class="text-muted small text-end">
-              {% trans "Actions" %}
-            </th>
+            <th class="text-muted small">{% trans "Version" %}</th>
+            <th class="text-muted small">{% trans "Name" %}</th>
+            <th class="text-muted small">{% trans "Status" %}</th>
+            <th class="text-muted small text-end">{% trans "Actions" %}</th>
           </tr>
         </thead>
         <tbody>
           {% for version in versions %}
             <tr>
-              <td class="fw-semibold">
-                v{{ version.version }}
-              </td>
+              <td class="fw-semibold">v{{ version.version }}</td>
               <td>
                 {{ version.name }}
                 {% if version.pk == latest_validator.pk %}

@@ -7,22 +7,12 @@
            style="min-width: 580px">
       <thead>
         <tr>
-          <th data-sortable="true" class="text-nowrap">
-            {% trans "Signal" %}
-          </th>
-          <th data-sortable="true" class="text-nowrap">
-            {% trans "Source Path" %}
-          </th>
-          <th data-sortable="true" class="text-nowrap">
-            {% trans "On Missing" %}
-          </th>
-          <th data-sortable="true" class="text-nowrap">
-            {% trans "Default" %}
-          </th>
+          <th data-sortable="true" class="text-nowrap">{% trans "Signal" %}</th>
+          <th data-sortable="true" class="text-nowrap">{% trans "Source Path" %}</th>
+          <th data-sortable="true" class="text-nowrap">{% trans "On Missing" %}</th>
+          <th data-sortable="true" class="text-nowrap">{% trans "Default" %}</th>
           {% if can_manage_workflow %}
-            <th class="text-end text-nowrap">
-              {% trans "Actions" %}
-            </th>
+            <th class="text-end text-nowrap">{% trans "Actions" %}</th>
           {% endif %}
         </tr>
       </thead>

@@ -84,14 +84,10 @@ Context:
         </div>
       {% elif has_inputs %}
         {# -- Single input tab (non-processor validators) -- #}
-        <div class="card-body flex-grow-1">
-          {% include "workflows/partials/step_inputs_table.html" %}
-        </div>
+        <div class="card-body flex-grow-1">{% include "workflows/partials/step_inputs_table.html" %}</div>
       {% elif has_outputs %}
         {# -- Single output tab (non-processor validators) -- #}
-        <div class="card-body flex-grow-1">
-          {% include "workflows/partials/step_outputs_table.html" %}
-        </div>
+        <div class="card-body flex-grow-1">{% include "workflows/partials/step_outputs_table.html" %}</div>
       {% endif %}
     </div>
   {% endif %}
@@ -102,9 +98,7 @@ Context:
   <div class="card app-card">
     <div class="card-header">
       <div class="d-flex justify-content-between align-items-center w-100">
-        <div class="card-title mb-0">
-          {% trans "Available Data" %}
-        </div>
+        <div class="card-title mb-0">{% trans "Available Data" %}</div>
         <div class="d-flex gap-2">
           <a href="{% url 'workflows:workflow_constants' workflow.pk %}"
              class="btn btn-sm btn-outline-secondary">
@@ -119,19 +113,13 @@ Context:
     </div>
     <div class="card-body p-3">
       {% if available_signals %}
-        <h6 class="text-muted small mb-2">
-          {% trans "Signals" %}
-        </h6>
+        <h6 class="text-muted small mb-2">{% trans "Signals" %}</h6>
         <div class="table-responsive">
           <table class="table table-sm table-bordered mb-2">
             <thead>
               <tr>
-                <th class="text-muted small">
-                  {% trans "Signal" %}
-                </th>
-                <th class="text-muted small">
-                  {% trans "Source" %}
-                </th>
+                <th class="text-muted small">{% trans "Signal" %}</th>
+                <th class="text-muted small">{% trans "Source" %}</th>
               </tr>
             </thead>
             <tbody>
@@ -140,9 +128,7 @@ Context:
                   <td>
                     <code class="small text-nowrap">s.{{ sig.name }}</code>
                   </td>
-                  <td class="text-muted small text-nowrap">
-                    {{ sig.source_path }}
-                  </td>
+                  <td class="text-muted small text-nowrap">{{ sig.source_path }}</td>
                 </tr>
               {% endfor %}
             </tbody>
@@ -150,19 +136,13 @@ Context:
         </div>
       {% endif %}
       {% if available_constants %}
-        <h6 class="text-muted small mb-2">
-          {% trans "Constants" %}
-        </h6>
+        <h6 class="text-muted small mb-2">{% trans "Constants" %}</h6>
         <div class="table-responsive">
           <table class="table table-sm table-bordered mb-2">
             <thead>
               <tr>
-                <th class="text-muted small">
-                  {% trans "Constant" %}
-                </th>
-                <th class="text-muted small">
-                  {% trans "Value" %}
-                </th>
+                <th class="text-muted small">{% trans "Constant" %}</th>
+                <th class="text-muted small">{% trans "Value" %}</th>
               </tr>
             </thead>
             <tbody>
@@ -182,9 +162,7 @@ Context:
         </div>
       {% endif %}
       {% if upstream_outputs %}
-        <h6 class="text-muted small mb-2">
-          {% trans "Upstream Step Outputs" %}
-        </h6>
+        <h6 class="text-muted small mb-2">{% trans "Upstream Step Outputs" %}</h6>
         {% for step_info in upstream_outputs %}
           <div class="mb-1">
             <span class="badge text-bg-light">{{ step_info.step_name }}</span>
@@ -195,9 +173,7 @@ Context:
         {% endfor %}
       {% endif %}
       {% if upstream_artifacts %}
-        <h6 class="text-muted small mb-2">
-          {% trans "Generated Files From Earlier Steps" %}
-        </h6>
+        <h6 class="text-muted small mb-2">{% trans "Generated Files From Earlier Steps" %}</h6>
         {% for step_info in upstream_artifacts %}
           <div class="mb-1">
             <span class="badge text-bg-light">{{ step_info.step_name }}</span>

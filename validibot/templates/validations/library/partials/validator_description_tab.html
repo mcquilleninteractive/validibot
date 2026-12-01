@@ -10,33 +10,23 @@ Expected context:
 <div class="row">
   <div class="col-12 col-lg-7">
     {% if validator.description %}
-      <div class="mb-3 markdown-content">
-        {{ validator.description|render_markdown }}
-      </div>
+      <div class="mb-3 markdown-content">{{ validator.description|render_markdown }}</div>
     {% else %}
-      <p class="text-muted">
-        {% trans "No description provided." %}
-      </p>
+      <p class="text-muted">{% trans "No description provided." %}</p>
     {% endif %}
   </div>
   <div class="col-12 col-lg-5">
     <dl class="row mb-0">
-      <dt class="col-sm-4 text-muted small">
-        {% trans "Validation Type" %}
-      </dt>
+      <dt class="col-sm-4 text-muted small">{% trans "Validation Type" %}</dt>
       <dd class="col-sm-8">
         {{ validator.get_validation_type_display }}
       </dd>
-      <dt class="col-sm-4 text-muted small">
-        {% trans "Version" %}
-      </dt>
+      <dt class="col-sm-4 text-muted small">{% trans "Version" %}</dt>
       <dd class="col-sm-8">
         v{{ validator.version }}
       </dd>
       {% if validator.short_description %}
-        <dt class="col-sm-4 text-muted small">
-          {% trans "Short Description" %}
-        </dt>
+        <dt class="col-sm-4 text-muted small">{% trans "Short Description" %}</dt>
         <dd class="col-sm-8">
           {{ validator.short_description }}
         </dd>

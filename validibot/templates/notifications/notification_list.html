@@ -27,9 +27,7 @@
                      checked
                    {% endif %}
                    onchange="this.form.submit()" />
-            <label class="form-check-label me-3" for="showDismissed">
-              {% trans "Show dismissed" %}
-            </label>
+            <label class="form-check-label me-3" for="showDismissed">{% trans "Show dismissed" %}</label>
           </div>
         </form>
       </div>
@@ -43,9 +41,7 @@
             {% endfor %}
           </div>
         {% else %}
-          <div class="text-muted small">
-            {% trans "No notifications." %}
-          </div>
+          <div class="text-muted small">{% trans "No notifications." %}</div>
         {% endif %}
         {% if page_obj and page_obj.paginator.count|default:0 >= 10 %}
           <div class="mt-auto pt-2">

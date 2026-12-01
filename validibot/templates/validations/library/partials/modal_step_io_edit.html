@@ -15,8 +15,7 @@
         <button type="button"
                 class="btn-close"
                 data-bs-dismiss="modal"
-                aria-label="{% trans 'Close' %}">
-        </button>
+                aria-label="{% trans 'Close' %}"></button>
       </div>
       <form hx-post="{% org_url 'validations:validator_step_io_update' pk=validator.id entry_pk=entry_id %}"
             hx-target="#modal-step-io-edit-{{ entry_id }}"
@@ -32,9 +31,7 @@
                   data-bs-dismiss="modal">
             {% trans "Cancel" %}
           </button>
-          <button type="submit" class="btn btn-primary action-button">
-            {% trans "Save input/output" %}
-          </button>
+          <button type="submit" class="btn btn-primary action-button">{% trans "Save input/output" %}</button>
         </div>
       </form>
     </div>

@@ -20,7 +20,7 @@
   {% csrf_token %}
   <div class="card editor-card submit-content-card">
     <div class="card-header">
-      <ul class="nav nav-tabs card-header-tabs " role="tablist">
+      <ul class="nav nav-tabs card-header-tabs" role="tablist">
         <li class="nav-item" role="presentation">
           <button class="nav-link active"
                   id="workflow-launch-content-tab"
@@ -64,9 +64,7 @@
     <div class="card-body editor-card__scroll">
       {% include "core/partial/_form_errors_summary.html" with form=launch_form %}
       {% if launch_form.non_field_errors %}
-        <div class="alert alert-danger" role="alert">
-          {{ launch_form.non_field_errors }}
-        </div>
+        <div class="alert alert-danger" role="alert">{{ launch_form.non_field_errors }}</div>
       {% endif %}
       <div class="tab-content">
         <div class="tab-pane show active"
@@ -74,13 +72,9 @@
              role="tabpanel"
              aria-labelledby="workflow-launch-content-tab">
           <div class="file-type-selection-wrapper">
-            <label class="fw-semibold">
-              {{ launch_form.file_type.label }}
-            </label>
+            <label class="fw-semibold">{{ launch_form.file_type.label }}</label>
             {% if launch_form.single_file_type_label %}
-              <div class="form-control-plaintext">
-                {{ launch_form.single_file_type_label }}
-              </div>
+              <div class="form-control-plaintext">{{ launch_form.single_file_type_label }}</div>
               {{ launch_form.file_type }}
             {% else %}
               {{ launch_form.file_type }}
@@ -201,9 +195,7 @@
               </label>
               {{ launch_form.payload }}
               {% if launch_form.payload.help_text %}
-                <div class="form-text">
-                  {{ launch_form.payload.help_text }}
-                </div>
+                <div class="form-text">{{ launch_form.payload.help_text }}</div>
               {% endif %}
               {{ launch_form.payload.errors }}
               {# Preflight validation for paste mode #}
@@ -220,19 +212,13 @@
             </div>
             {% if launch_form.submitted_file_port_bound_fields %}
               <div class="border-top pt-3 mt-3">
-                <h2 class="h6 mb-2">
-                  {% trans "Additional files" %}
-                </h2>
+                <h2 class="h6 mb-2">{% trans "Additional files" %}</h2>
                 {% for field in launch_form.submitted_file_port_bound_fields %}
                   <div class="mb-3">
-                    <label class="form-label fw-semibold" for="{{ field.id_for_label }}">
-                      {{ field.label }}
-                    </label>
+                    <label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>
                     {{ field }}
                     {% if field.help_text %}
-                      <div class="form-text">
-                        {{ field.help_text }}
-                      </div>
+                      <div class="form-text">{{ field.help_text }}</div>
                     {% endif %}
                     {{ field.errors }}
                   </div>
@@ -254,9 +240,7 @@
               </label>
               {{ launch_form.filename }}
               {% if launch_form.filename.help_text %}
-                <div class="form-text">
-                  {{ launch_form.filename.help_text }}
-                </div>
+                <div class="form-text">{{ launch_form.filename.help_text }}</div>
               {% endif %}
               {{ launch_form.filename.errors }}
             </div>
@@ -269,9 +253,7 @@
               </label>
               {{ launch_form.short_description }}
               {% if launch_form.short_description.help_text %}
-                <div class="form-text">
-                  {{ launch_form.short_description.help_text }}
-                </div>
+                <div class="form-text">{{ launch_form.short_description.help_text }}</div>
               {% endif %}
               {{ launch_form.short_description.errors }}
             </div>
@@ -284,9 +266,7 @@
               </label>
               {{ launch_form.metadata }}
               {% if launch_form.metadata.help_text %}
-                <div class="form-text">
-                  {{ launch_form.metadata.help_text }}
-                </div>
+                <div class="form-text">{{ launch_form.metadata.help_text }}</div>
               {% endif %}
               {{ launch_form.metadata.errors }}
             </div>
@@ -302,21 +282,11 @@
               <table class="table table-sm align-middle">
                 <thead>
                   <tr>
-                    <th>
-                      {% trans "Field" %}
-                    </th>
-                    <th>
-                      {% trans "Type" %}
-                    </th>
-                    <th>
-                      {% trans "Status" %}
-                    </th>
-                    <th>
-                      {% trans "Constraints" %}
-                    </th>
-                    <th>
-                      {% trans "Default" %}
-                    </th>
+                    <th>{% trans "Field" %}</th>
+                    <th>{% trans "Type" %}</th>
+                    <th>{% trans "Status" %}</th>
+                    <th>{% trans "Constraints" %}</th>
+                    <th>{% trans "Default" %}</th>
                   </tr>
                 </thead>
                 <tbody>

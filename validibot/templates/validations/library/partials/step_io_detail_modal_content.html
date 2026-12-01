@@ -1,14 +1,11 @@
 {% load i18n %}
 
 <div class="modal-header">
-  <h5 class="modal-title">
-    {% trans "Input/Output Details" %}
-  </h5>
+  <h5 class="modal-title">{% trans "Input/Output Details" %}</h5>
   <button type="button"
           class="btn-close"
           data-bs-dismiss="modal"
-          aria-label="{% trans 'Close' %}">
-  </button>
+          aria-label="{% trans 'Close' %}"></button>
 </div>
 <div class="modal-body">
   {% include "validations/library/partials/step_io_detail_content.html" with io_definition=io_definition %}

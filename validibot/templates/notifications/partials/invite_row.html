@@ -18,21 +18,15 @@
   <div class="alert alert-info border alert-dismissible fade show d-flex justify-content-between align-items-start"
        role="alert">
     <div>
-      <div class="fw-semibold mb-1">
-        {% trans "Notification" %}
-      </div>
+      <div class="fw-semibold mb-1">{% trans "Notification" %}</div>
       <div class="text-muted small">
         {% if notification.org %}
           {% trans "Organization:" %} {{ notification.org.name }}
         {% endif %}
       </div>
-      <div class="text-muted small">
-        {{ notification.created_at|date:"Y-m-d H:i" }}
-      </div>
+      <div class="text-muted small">{{ notification.created_at|date:"Y-m-d H:i" }}</div>
       {% if notification.payload.message %}
-        <div class="mt-2">
-          {{ notification.payload.message }}
-        </div>
+        <div class="mt-2">{{ notification.payload.message }}</div>
       {% endif %}
     </div>
     <div class="d-flex gap-2 align-items-start">
@@ -48,8 +42,7 @@
           <button type="submit"
                   class="btn-close"
                   aria-label="{% trans 'Dismiss' %}"
-                  title="{% trans 'Dismiss notification' %}">
-          </button>
+                  title="{% trans 'Dismiss notification' %}"></button>
         </form>
       {% elif notification and notification.dismissed_at %}
         <span class="text-muted small fst-italic">{% trans "(notification dismissed)" %}</span>

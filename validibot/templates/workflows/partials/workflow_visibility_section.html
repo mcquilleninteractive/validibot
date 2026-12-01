@@ -24,9 +24,7 @@ visibility_choices (list of {value,label}), org_mcp_allowed, org_x402_allowed.
 
 <div class="card app-card mb-3" id="workflow-visibility-section">
   <div class="card-header">
-    <div class="card-title">
-      {% trans "Access" %}
-    </div>
+    <div class="card-title">{% trans "Access" %}</div>
   </div>
   <div class="card-body">
     {% if access_error_messages %}
@@ -120,17 +118,7 @@ visibility_choices (list of {value,label}), org_mcp_allowed, org_x402_allowed.
 
       {% comment %}MCP — authenticated agents on behalf of a user.{% endcomment %}
       <div class="form-check form-switch mb-3">
-        <input class="form-check-input"
-               type="checkbox"
-               role="switch"
-               name="mcp_enabled"
-               id="mcp-enabled-toggle"
-               value="true"
-               {% if workflow.mcp_enabled %}
-                 checked
-               {% endif %}
-               {% if can_edit_access and org_mcp_allowed %}
-                 hx-post="{% org_url 'workflows:workflow_visibility_update' pk=workflow.pk %}" hx-target="#workflow-visibility-section" hx-swap="outerHTML" hx-vals='{"mcp_enabled": "
+        <input class="form-check-input" type="checkbox" role="switch" name="mcp_enabled" id="mcp-enabled-toggle" value="true" {% if workflow.mcp_enabled %} checked {% endif %} {% if can_edit_access and org_mcp_allowed %} hx-post="{% org_url 'workflows:workflow_visibility_update' pk=workflow.pk %}" hx-target="#workflow-visibility-section" hx-swap="outerHTML" hx-vals='{"mcp_enabled": "
                  {% if workflow.mcp_enabled %}
                    false
                  {% else %}
@@ -144,10 +132,7 @@ visibility_choices (list of {value,label}), org_mcp_allowed, org_x402_allowed.
                "
                {{ workflow.workflow_visibility }}
                "
-               '
-               {% else %}
-               disabled
-               {% endif %} />
+               ' {% else %} disabled {% endif %} />
         <label class="form-check-label" for="mcp-enabled-toggle">
           <span class="fw-medium">{% trans "Allow authenticated agents via MCP" %}</span>
           <p class="text-muted small mb-0">
@@ -162,17 +147,7 @@ visibility_choices (list of {value,label}), org_mcp_allowed, org_x402_allowed.
 
       {% comment %}x402 — paid anonymous public access. DANGER ZONE.{% endcomment %}
       <div class="form-check form-switch mb-2">
-        <input class="form-check-input"
-               type="checkbox"
-               role="switch"
-               name="x402_enabled"
-               id="x402-enabled-toggle"
-               value="true"
-               {% if workflow.x402_enabled %}
-                 checked
-               {% endif %}
-               {% if can_edit_access and org_x402_allowed %}
-                 hx-post="{% org_url 'workflows:workflow_visibility_update' pk=workflow.pk %}" hx-target="#workflow-visibility-section" hx-swap="outerHTML" hx-vals='{"x402_enabled": "
+        <input class="form-check-input" type="checkbox" role="switch" name="x402_enabled" id="x402-enabled-toggle" value="true" {% if workflow.x402_enabled %} checked {% endif %} {% if can_edit_access and org_x402_allowed %} hx-post="{% org_url 'workflows:workflow_visibility_update' pk=workflow.pk %}" hx-target="#workflow-visibility-section" hx-swap="outerHTML" hx-vals='{"x402_enabled": "
                  {% if workflow.x402_enabled %}
                    false
                  {% else %}
@@ -186,16 +161,11 @@ visibility_choices (list of {value,label}), org_mcp_allowed, org_x402_allowed.
                "
                {{ workflow.workflow_visibility }}
                "
-               '
-               {% else %}
-               disabled
-               {% endif %} />
+               ' {% else %} disabled {% endif %} />
         <label class="form-check-label" for="x402-enabled-toggle">
           <span class="fw-medium">{% trans "Publish for paid anonymous access (x402)" %}</span>
           {% if not org_x402_allowed %}
-            <p class="text-muted small mb-0">
-              {% trans "x402 access is disabled for this organization." %}
-            </p>
+            <p class="text-muted small mb-0">{% trans "x402 access is disabled for this organization." %}</p>
           {% endif %}
         </label>
       </div>

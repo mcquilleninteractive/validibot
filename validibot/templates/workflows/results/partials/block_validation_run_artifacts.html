@@ -45,16 +45,12 @@ storage URIs.
                   {% for item in artifact_items %}
                     <tr>
                       <td class="text-break">
-                        <a href="{{ item.detail_url }}" class="fw-semibold">
-                          {{ item.filename }}
-                        </a>
+                        <a href="{{ item.detail_url }}" class="fw-semibold">{{ item.filename }}</a>
                         {% if item.artifact.label and item.artifact.label != item.filename %}
                           <div class="small text-muted">{{ item.artifact.label }}</div>
                         {% endif %}
                       </td>
-                      <td class="small text-muted">
-                        {{ item.producer_step }}
-                      </td>
+                      <td class="small text-muted">{{ item.producer_step }}</td>
                       <td class="text-nowrap">
                         {% if item.role %}
                           {{ item.role }}

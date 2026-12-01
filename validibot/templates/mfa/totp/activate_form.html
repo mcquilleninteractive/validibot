@@ -70,9 +70,7 @@
               </div>
 
               <div class="mb-3">
-                <label for="authenticator_secret" class="form-label">
-                  {% trans "Authenticator secret" %}
-                </label>
+                <label for="authenticator_secret" class="form-label">{% trans "Authenticator secret" %}</label>
                 <input id="authenticator_secret"
                        type="text"
                        class="form-control"
@@ -99,14 +97,10 @@
                   </label>
                   {{ field }}
                   {% if field.help_text %}
-                    <div class="form-text">
-                      {{ field.help_text }}
-                    </div>
+                    <div class="form-text">{{ field.help_text }}</div>
                   {% endif %}
                   {% for error in field.errors %}
-                    <div class="invalid-feedback d-block">
-                      {{ error }}
-                    </div>
+                    <div class="invalid-feedback d-block">{{ error }}</div>
                   {% endfor %}
                 </div>
               {% endfor %}

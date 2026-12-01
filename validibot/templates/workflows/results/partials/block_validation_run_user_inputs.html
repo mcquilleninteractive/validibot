@@ -17,78 +17,70 @@ Context variables (passed via ``{% include ... with %}``):
 {% if run.submission %}
   {% if not bare %}
     <div class="card validation-info-card mb-3">
-      <div class="card-header">
-        {% trans "User Inputs" %}
-      </div>
+      <div class="card-header">{% trans "User Inputs" %}</div>
       <div class="card-body">
-      {% endif %}
-      <section>
-        <dl class="row small mb-0">
-          <dt class="col-auto" style="width: 8rem">
-            {% if submission_content_can_be_viewed and run.submission.has_data_filename %}
-              {% trans "Data file" %}
-            {% else %}
-              {% trans "Data" %}
-            {% endif %}
-          </dt>
+  {% endif %}
+  <section>
+    <dl class="row small mb-0">
+      <dt class="col-auto" style="width: 8rem">
+        {% if submission_content_can_be_viewed and run.submission.has_data_filename %}
+          {% trans "Data file" %}
+        {% else %}
+          {% trans "Data" %}
+        {% endif %}
+      </dt>
+      <dd class="col">
+        {% if submission_content_can_be_viewed %}
+          {% if run.submission.has_data_filename %}
+            <span class="font-monospace">{{ run.submission.data_filename }}</span>
+          {% endif %}
+          <button type="button"
+                  class="btn btn-sm btn-outline-secondary
+                         {% if run.submission.has_data_filename %}
+                           ms-2
+                         {% endif %}"
+                  data-bs-toggle="modal"
+                  data-bs-target="#submissionContentModal">
+            <i class="bi-eye me-1"></i>{% trans "View" %}
+          </button>
+        {% elif run.submission.is_do_not_store_retention or run.submission.is_content_retention_expired or not run.submission.is_content_available %}
+          <div class="text-muted mt-1">
+            <i class="bi-clock-history me-1"></i>
+            {% trans "Submission content has been purged per retention policy and cannot be viewed." %}
+          </div>
+        {% else %}
+          <div class="text-muted mt-1">
+            <i class="bi-exclamation-circle me-1"></i>
+            {% trans "Submission content is not available." %}
+          </div>
+        {% endif %}
+      </dd>
+    </dl>
+  </section>
+  {% if submission_content_can_be_viewed and run.submission.metadata %}
+    <section class="mt-3">
+      <h6 class="fw-semibold">{% trans "Metadata" %}</h6>
+      <pre class="bg-body-tertiary border rounded p-3 small mb-0">{{ run.submission.metadata|pretty_json }}</pre>
+    </section>
+  {% endif %}
+  {% if run.submission.checksum_sha256 %}
+    <section class="mt-3">
+      <dl class="row small mb-0">
+        <dt class="col-auto" style="width: 8rem">{% trans "Data hash" %}</dt>
+        <dd class="col">
+          <span class="font-monospace small text-muted">{{ run.submission.checksum_sha256 }}</span>
+        </dd>
+        {% if run.submission.size_bytes %}
+          <dt class="col-auto" style="width: 8rem">{% trans "Size" %}</dt>
           <dd class="col">
-            {% if submission_content_can_be_viewed %}
-              {% if run.submission.has_data_filename %}
-                <span class="font-monospace">{{ run.submission.data_filename }}</span>
-              {% endif %}
-              <button type="button"
-                      class="btn btn-sm btn-outline-secondary
-                             {% if run.submission.has_data_filename %}
-                               ms-2
-                             {% endif %}"
-                      data-bs-toggle="modal"
-                      data-bs-target="#submissionContentModal">
-                <i class="bi-eye me-1"></i>{% trans "View" %}
-              </button>
-            {% elif run.submission.is_do_not_store_retention or run.submission.is_content_retention_expired or not run.submission.is_content_available %}
-              <div class="text-muted mt-1">
-                <i class="bi-clock-history me-1"></i>
-                {% trans "Submission content has been purged per retention policy and cannot be viewed." %}
-              </div>
-            {% else %}
-              <div class="text-muted mt-1">
-                <i class="bi-exclamation-circle me-1"></i>
-                {% trans "Submission content is not available." %}
-              </div>
-            {% endif %}
+            <span class="small text-muted">{{ run.submission.size_bytes|filesizeformat }}</span>
           </dd>
-        </dl>
-      </section>
-      {% if submission_content_can_be_viewed and run.submission.metadata %}
-        <section class="mt-3">
-          <h6 class="fw-semibold">
-            {% trans "Metadata" %}
-          </h6>
-          <pre class="bg-body-tertiary border rounded p-3 small mb-0">{{ run.submission.metadata|pretty_json }}</pre>
-        </section>
-      {% endif %}
-      {% if run.submission.checksum_sha256 %}
-        <section class="mt-3">
-          <dl class="row small mb-0">
-            <dt class="col-auto" style="width: 8rem">
-              {% trans "Data hash" %}
-            </dt>
-            <dd class="col">
-              <span class="font-monospace small text-muted">{{ run.submission.checksum_sha256 }}</span>
-            </dd>
-            {% if run.submission.size_bytes %}
-              <dt class="col-auto" style="width: 8rem">
-                {% trans "Size" %}
-              </dt>
-              <dd class="col">
-                <span class="small text-muted">{{ run.submission.size_bytes|filesizeformat }}</span>
-              </dd>
-            {% endif %}
-          </dl>
-        </section>
-      {% endif %}
-      {% if not bare %}
-      </div>
+        {% endif %}
+      </dl>
+    </section>
+  {% endif %}
+  {% if not bare %}
+    </div>
     </div>
   {% endif %}
   {% if submission_content_can_be_viewed %}
@@ -110,8 +102,7 @@ Context variables (passed via ``{% include ... with %}``):
             <button type="button"
                     class="btn-close"
                     data-bs-dismiss="modal"
-                    aria-label="{% trans 'Close' %}">
-            </button>
+                    aria-label="{% trans 'Close' %}"></button>
           </div>
           <div class="modal-body">
             <pre class="small mb-0">{{ submission_content }}</pre>

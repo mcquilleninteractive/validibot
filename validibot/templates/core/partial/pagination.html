@@ -5,10 +5,10 @@
     Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }} <span class="text-muted">( total items: {{ page_obj.paginator.count }}</span> )
   </div>
   <div>
-    {% with total=page_obj.paginator.num_pages current=page_obj.number left=current|add:'-2' right=current|add:'2' %}
+    {% with total=page_obj.paginator.num_pages current=page_obj.number left=current|add:"-2" right=current|add:"2" %}
       <nav aria-label="{% trans 'Pagination' %}"
            class="d-inline-flex align-items-center gap-3">
-        <ul class="pagination mb-0 ">
+        <ul class="pagination mb-0">
           {# First + Prev #}
           {% if page_obj.has_previous %}
             <li class="page-item">
@@ -62,15 +62,13 @@
   <div>
     <form method="get" class="d-flex align-items-center gap-2 ms-auto">
       {% for key, values in request.GET.lists %}
-        {% if key != 'page' and key != 'per_page' %}
+        {% if key != "page" and key != "per_page" %}
           {% for value in values %}
             <input type="hidden" name="{{ key }}" value="{{ value }}" />
           {% endfor %}
         {% endif %}
       {% endfor %}
-      <label for="per-page-select" class="form-label mb-0 text-muted small">
-        {% trans "Show" %}
-      </label>
+      <label for="per-page-select" class="form-label mb-0 text-muted small">{% trans "Show" %}</label>
       <select id="per-page-select"
               name="per_page"
               class="form-select form-select-sm"
@@ -84,9 +82,7 @@
           </option>
         {% endfor %}
       </select>
-      <div class="text-muted small me-1 text-nowrap">
-        {% trans "per page" %}
-      </div>
+      <div class="text-muted small me-1 text-nowrap">{% trans "per page" %}</div>
     </form>
   </div>
 </div>

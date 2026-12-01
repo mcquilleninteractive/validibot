@@ -14,13 +14,9 @@
 {% block app_content %}
   <div id="user-profile" class="container-fluid">
     <div class="app-content-header-bar row">
-      <div class="app-content-header col-12 ">
-        <h1 class="app-page-title">
-          {% trans "Your User Profile" %}
-        </h1>
-        <p class="text-muted mb-0">
-          {% trans "Update how you appear to teammates and across the product." %}
-        </p>
+      <div class="app-content-header col-12">
+        <h1 class="app-page-title">{% trans "Your User Profile" %}</h1>
+        <p class="text-muted mb-0">{% trans "Update how you appear to teammates and across the product." %}</p>
       </div>
     </div>
     <form method="post"
@@ -45,9 +41,7 @@
             {{ form|crispy }}
           </div>
           <div class="card-footer text-end bg-transparent border-top-0 pt-0">
-            <button type="submit" class="btn btn-secondary">
-              {% trans "Save changes" %}
-            </button>
+            <button type="submit" class="btn btn-secondary">{% trans "Save changes" %}</button>
           </div>
         </div>
       </div>

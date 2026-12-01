@@ -1,9 +1,7 @@
 {% load i18n core_tags %}
 
 {% if validator.is_coming_soon %}
-  <button class="btn btn-sm btn-secondary" disabled>
-    {% trans "Coming soon" %}
-  </button>
+  <button type="button" class="btn btn-sm btn-secondary" disabled>{% trans "Coming soon" %}</button>
 {% else %}
   <a class="btn btn-sm btn-secondary"
      href="{% org_url 'validations:validator_detail' slug=validator.slug %}{% if validator.is_system %}?tab=system{% else %}?tab=custom{% endif %}">

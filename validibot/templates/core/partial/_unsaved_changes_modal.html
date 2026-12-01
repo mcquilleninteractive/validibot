@@ -18,27 +18,18 @@ beforeunload prompt.
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-header">
-        <h2 class="modal-title h5 mb-0" id="unsavedChangesModalLabel">
-          {% trans "Discard changes?" %}
-        </h2>
+        <h2 class="modal-title h5 mb-0" id="unsavedChangesModalLabel">{% trans "Discard changes?" %}</h2>
         <button type="button"
                 class="btn-close"
                 data-bs-dismiss="modal"
-                aria-label="{% trans 'Close' %}">
-        </button>
+                aria-label="{% trans 'Close' %}"></button>
       </div>
       <div class="modal-body">
-        <p class="mb-0">
-          {% trans "You have unsaved changes. If you leave now, they will be lost." %}
-        </p>
+        <p class="mb-0">{% trans "You have unsaved changes. If you leave now, they will be lost." %}</p>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-          {% trans "Keep editing" %}
-        </button>
-        <button type="button" class="btn btn-danger" data-unsaved-confirm>
-          {% trans "Discard changes" %}
-        </button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Keep editing" %}</button>
+        <button type="button" class="btn btn-danger" data-unsaved-confirm>{% trans "Discard changes" %}</button>
       </div>
     </div>
   </div>

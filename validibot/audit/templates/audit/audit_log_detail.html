@@ -31,18 +31,14 @@
       <div class="card mb-4">
         <div class="card-body">
           <dl class="row mb-0">
-            <dt class="col-sm-3">
-              {% trans "Occurred" %}
-            </dt>
+            <dt class="col-sm-3">{% trans "Occurred" %}</dt>
             <dd class="col-sm-9">
               <time datetime="{{ entry.occurred_at|date:'c' }}">
                 {{ entry.occurred_at|date:"Y-m-d H:i:s T" }}
               </time>
             </dd>
 
-            <dt class="col-sm-3">
-              {% trans "Actor" %}
-            </dt>
+            <dt class="col-sm-3">{% trans "Actor" %}</dt>
             <dd class="col-sm-9">
               {% if entry.actor.erased_at %}
                 <span class="text-muted fst-italic">
@@ -53,16 +49,12 @@
               {% elif entry.actor.user %}
                 {{ entry.actor.user.email }}
                 {% if entry.actor.ip_address %}
-                  <span class="text-muted">
-                    · {{ entry.actor.ip_address }}
-                  </span>
+                  <span class="text-muted">· {{ entry.actor.ip_address }}</span>
                 {% endif %}
               {% elif entry.actor.email %}
                 {{ entry.actor.email }}
                 {% if entry.actor.ip_address %}
-                  <span class="text-muted">
-                    · {{ entry.actor.ip_address }}
-                  </span>
+                  <span class="text-muted">· {{ entry.actor.ip_address }}</span>
                 {% endif %}
               {% else %}
                 <span class="text-muted">{% trans "system" %}</span>
@@ -70,26 +62,20 @@
             </dd>
 
             {% if entry.target_type %}
-              <dt class="col-sm-3">
-                {% trans "Target" %}
-              </dt>
+              <dt class="col-sm-3">{% trans "Target" %}</dt>
               <dd class="col-sm-9">
                 <code>{{ entry.target_type }}</code>
                 {% if entry.target_id %}
                   <span class="text-muted">#{{ entry.target_id }}</span>
                 {% endif %}
                 {% if entry.target_repr %}
-                  <div class="text-truncate">
-                    {{ entry.target_repr }}
-                  </div>
+                  <div class="text-truncate">{{ entry.target_repr }}</div>
                 {% endif %}
               </dd>
             {% endif %}
 
             {% if entry.request_id %}
-              <dt class="col-sm-3">
-                {% trans "Request id" %}
-              </dt>
+              <dt class="col-sm-3">{% trans "Request id" %}</dt>
               <dd class="col-sm-9">
                 <code class="small">{{ entry.request_id }}</code>
               </dd>
@@ -100,22 +86,14 @@
 
       {% if entry.changes %}
         <div class="card mb-4">
-          <div class="card-header">
-            {% trans "Changes" %}
-          </div>
+          <div class="card-header">{% trans "Changes" %}</div>
           <div class="card-body">
             <table class="table table-sm mb-0">
               <thead>
                 <tr>
-                  <th scope="col">
-                    {% trans "Field" %}
-                  </th>
-                  <th scope="col">
-                    {% trans "Before" %}
-                  </th>
-                  <th scope="col">
-                    {% trans "After" %}
-                  </th>
+                  <th scope="col">{% trans "Field" %}</th>
+                  <th scope="col">{% trans "Before" %}</th>
+                  <th scope="col">{% trans "After" %}</th>
                 </tr>
               </thead>
               <tbody>
@@ -125,19 +103,15 @@
                       <code>{{ field }}</code>
                     </td>
                     <td>
-                      {% if diff == '<redacted>' %}
-                        <span class="badge text-bg-warning">
-                          {% trans "redacted" %}
-                        </span>
+                      {% if diff == "<redacted>" %}
+                        <span class="badge text-bg-warning">{% trans "redacted" %}</span>
                       {% else %}
                         <code class="small">{{ diff.before|default_if_none:"—" }}</code>
                       {% endif %}
                     </td>
                     <td>
-                      {% if diff == '<redacted>' %}
-                        <span class="badge text-bg-warning">
-                          {% trans "redacted" %}
-                        </span>
+                      {% if diff == "<redacted>" %}
+                        <span class="badge text-bg-warning">{% trans "redacted" %}</span>
                       {% else %}
                         <code class="small">{{ diff.after|default_if_none:"—" }}</code>
                       {% endif %}
@@ -152,9 +126,7 @@
 
       {% if entry.metadata %}
         <div class="card mb-4">
-          <div class="card-header">
-            {% trans "Metadata" %}
-          </div>
+          <div class="card-header">{% trans "Metadata" %}</div>
           <div class="card-body">
             <pre class="mb-0 small">{{ entry.metadata|pprint }}</pre>
           </div>

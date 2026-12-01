@@ -7,8 +7,7 @@
   <button type="button"
           class="btn-close"
           data-bs-dismiss="modal"
-          aria-label="{% trans 'Close' %}">
-  </button>
+          aria-label="{% trans 'Close' %}"></button>
 </div>
 <form method="post"
       action="{% org_url 'workflows:workflow_guest_invite' pk=workflow.pk %}"
@@ -25,8 +24,7 @@
           <button type="button"
                   class="btn-close"
                   data-bs-dismiss="alert"
-                  aria-label="{% trans 'Close' %}">
-          </button>
+                  aria-label="{% trans 'Close' %}"></button>
         </div>
       {% endfor %}
     {% endif %}
@@ -36,9 +34,7 @@
       {% endblocktrans %}
     </p>
     <div class="mb-3">
-      <label for="email" class="form-label">
-        {% trans "Email address" %}
-      </label>
+      <label for="email" class="form-label">{% trans "Email address" %}</label>
       <input type="email"
              class="form-control"
              id="email"
@@ -47,9 +43,7 @@
              placeholder="guest@example.com"
              required
              autofocus />
-      <div class="form-text">
-        {% trans "Enter the email address of the person you want to invite." %}
-      </div>
+      <div class="form-text">{% trans "Enter the email address of the person you want to invite." %}</div>
     </div>
   </div>
   <div class="modal-footer">

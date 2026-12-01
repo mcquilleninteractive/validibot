@@ -10,8 +10,7 @@ Context:
 {% endcomment %}
 {# json_script escapes HTML-significant characters, including </script>. #}
 {{ json_data|json_script:"json-raw-data" }}
-<div id="json-viewer-root" class="json-viewer rounded-bottom">
-</div>
+<div id="json-viewer-root" class="json-viewer rounded-bottom"></div>
 {% comment %}
 Inline JSON syntax highlighter.
 

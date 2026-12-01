@@ -65,18 +65,10 @@ Context:
             <table class="table table-sm align-middle mb-0 public-tabular-table">
               <thead>
                 <tr>
-                  <th scope="col">
-                    {% trans "Column" %}
-                  </th>
-                  <th scope="col">
-                    {% trans "Type" %}
-                  </th>
-                  <th scope="col">
-                    {% trans "Requirement" %}
-                  </th>
-                  <th scope="col">
-                    {% trans "Allowed values & rules" %}
-                  </th>
+                  <th scope="col">{% trans "Column" %}</th>
+                  <th scope="col">{% trans "Type" %}</th>
+                  <th scope="col">{% trans "Requirement" %}</th>
+                  <th scope="col">{% trans "Allowed values & rules" %}</th>
                 </tr>
               </thead>
               <tbody>
@@ -91,14 +83,10 @@ Context:
                         </span>
                       {% endif %}
                       {% if col.title and col.title != col.name %}
-                        <div class="text-muted small">
-                          {{ col.title }}
-                        </div>
+                        <div class="text-muted small">{{ col.title }}</div>
                       {% endif %}
                       {% if col.description %}
-                        <div class="text-muted small">
-                          {{ col.description }}
-                        </div>
+                        <div class="text-muted small">{{ col.description }}</div>
                       {% endif %}
                     </td>
                     <td>
@@ -131,9 +119,7 @@ Context:
                         </div>
                       {% endif %}
                       {% if col.constraints %}
-                        <div class="text-muted">
-                          {{ col.constraints }}
-                        </div>
+                        <div class="text-muted">{{ col.constraints }}</div>
                       {% endif %}
                       {% if col.pattern %}
                         <div class="text-muted">

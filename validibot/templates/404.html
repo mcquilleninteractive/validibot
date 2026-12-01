@@ -30,9 +30,7 @@
 {% endblock breadcrumbs %}
 {% block content %}
   <div class="text-center">
-    <div class="error-message">
-      {% trans "ERROR 404. Page not found." %}
-    </div>
+    <div class="error-message">{% trans "ERROR 404. Page not found." %}</div>
     <figure class="text-center">
       <img src="{% static 'images/robot_scene_404.png' %}"
            alt="{% trans 'Validibot robot holding a map while searching for a missing page.' %}"

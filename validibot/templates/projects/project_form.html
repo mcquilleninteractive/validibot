@@ -32,9 +32,7 @@
               {{ form|crispy }}
               <div class="d-flex justify-content-end gap-2 mt-3">
                 <a href="{% url 'projects:project-list' %}" class="btn btn-secondary">{% trans "Cancel" %}</a>
-                <button type="submit" class="btn btn-secondary">
-                  {% trans "Save" %}
-                </button>
+                <button type="submit" class="btn btn-secondary">{% trans "Save" %}</button>
               </div>
             </form>
           </div>

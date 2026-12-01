@@ -58,12 +58,8 @@ Context:
                  data-bs-placement="top"
                  title="{% trans 'A payload path (e.g., building.floor_area) or signal reference (e.g., s.floor_area) that provides the value for this step input. May be empty for parser-extracted inputs (validator populates the value automatically).' %}"></i>
             </th>
-            <th class="text-muted small">
-              {% trans "Default" %}
-            </th>
-            <th class="text-muted small text-center">
-              {% trans "Required" %}
-            </th>
+            <th class="text-muted small">{% trans "Default" %}</th>
+            <th class="text-muted small text-center">{% trans "Required" %}</th>
             <th class="text-muted small">
               {% trans "Copy to Signal" %}
               <i class="bi bi-info-circle"
@@ -71,8 +67,7 @@ Context:
                  data-bs-placement="top"
                  title="{% trans 'Promote this step input to a workflow-wide signal so later steps can reference it as s.<name>.' %}"></i>
             </th>
-            <th class="text-muted small text-end">
-            </th>
+            <th class="text-muted small text-end"></th>
           </tr>
         </thead>
         <tbody>
@@ -139,9 +134,7 @@ Context:
                 {% if input.io_definition and can_manage_workflow %}
                   {% if input.signal_name %}
                     <div class="d-flex align-items-center gap-2">
-                      <span class="badge bg-primary-subtle text-primary">
-                        s.{{ input.signal_name }}
-                      </span>
+                      <span class="badge bg-primary-subtle text-primary">s.{{ input.signal_name }}</span>
                       <form class="d-inline"
                             hx-post="{% url 'workflows:workflow_step_promote_step_io' workflow.pk step.pk input.io_definition.pk %}"
                             hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
@@ -177,9 +170,7 @@ Context:
                     </form>
                   {% endif %}
                 {% elif input.signal_name %}
-                  <span class="badge bg-primary-subtle text-primary">
-                    s.{{ input.signal_name }}
-                  </span>
+                  <span class="badge bg-primary-subtle text-primary">s.{{ input.signal_name }}</span>
                 {% else %}
                   <span class="text-muted">—</span>
                 {% endif %}

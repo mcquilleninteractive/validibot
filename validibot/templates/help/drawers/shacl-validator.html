@@ -1,8 +1,6 @@
 {% load i18n %}
 
-<h6 class="fw-semibold">
-  {% trans "What the SHACL validator does" %}
-</h6>
+<h6 class="fw-semibold">{% trans "What the SHACL validator does" %}</h6>
 <p class="small">
   {% blocktrans trimmed %}
     The SHACL validator checks an RDF submission against one or more SHACL
@@ -12,9 +10,7 @@
   {% endblocktrans %}
 </p>
 
-<h6 class="fw-semibold mt-3">
-  {% trans "The graphs involved" %}
-</h6>
+<h6 class="fw-semibold mt-3">{% trans "The graphs involved" %}</h6>
 <ul class="small">
   <li>
     <strong>{% trans "Submitted RDF data graph" %}</strong> -
@@ -34,9 +30,7 @@
   </li>
 </ul>
 
-<h6 class="fw-semibold mt-3">
-  {% trans "SHACL result handling" %}
-</h6>
+<h6 class="fw-semibold mt-3">{% trans "SHACL result handling" %}</h6>
 <p class="small">
   {% blocktrans trimmed %}
     This setting controls how normal SHACL validation results affect the
@@ -60,9 +54,7 @@
   </li>
 </ul>
 
-<h6 class="fw-semibold mt-3">
-  {% trans "SPARQL ASK target graphs" %}
-</h6>
+<h6 class="fw-semibold mt-3">{% trans "SPARQL ASK target graphs" %}</h6>
 <p class="small">
   {% blocktrans trimmed %}
     SHACL assertions use SPARQL ASK because it is the standard way to ask
@@ -84,9 +76,7 @@
   </li>
 </ul>
 
-<h6 class="fw-semibold mt-3">
-  {% trans "Example results-graph assertion" %}
-</h6>
+<h6 class="fw-semibold mt-3">{% trans "Example results-graph assertion" %}</h6>
 <p class="small">
   {% blocktrans trimmed %}
     This ASK passes only when no SHACL violation came from a particular

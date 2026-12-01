@@ -2,18 +2,13 @@
 
 <div class="modal-header">
   <div>
-    <h5 class="modal-title">
-      {% trans "Add workflow step" %}
-    </h5>
-    <p class="text-muted small mb-0">
-      {% trans "Choose the type of operation to run in this step." %}
-    </p>
+    <h5 class="modal-title">{% trans "Add workflow step" %}</h5>
+    <p class="text-muted small mb-0">{% trans "Choose the type of operation to run in this step." %}</p>
   </div>
   <button type="button"
           class="btn-close"
           data-bs-dismiss="modal"
-          aria-label="{% trans 'Close' %}">
-  </button>
+          aria-label="{% trans 'Close' %}"></button>
 </div>
 <div class="modal-body p-0">
   {% if limit_reached %}
@@ -39,18 +34,14 @@
       {% if form.non_field_errors %}
         <div class="alert alert-danger" role="alert">
           {% for error in form.non_field_errors %}
-            <div>
-              {{ error }}
-            </div>
+            <div>{{ error }}</div>
           {% endfor %}
         </div>
       {% endif %}
       {% if form.choice.errors %}
         <div class="alert alert-danger" role="alert">
           {% for error in form.choice.errors %}
-            <div>
-              {{ error }}
-            </div>
+            <div>{{ error }}</div>
           {% endfor %}
         </div>
       {% endif %}
@@ -92,7 +83,7 @@
                 {% if tab.entries %}
                   <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xxl-4 g-4 align-items-stretch">
                     {% for entry in tab.entries %}
-                      {% with input_id='step-option-'|add:entry.value|slugify %}
+                      {% with input_id="step-option-"|add:entry.value|slugify %}
                         <div class="col">
                           <input class="btn-check step-option"
                                  type="radio"
@@ -118,23 +109,17 @@
                             <div class="validator-card__icon mb-3">
                               <i class="bi {{ entry.icon }}"></i>
                             </div>
-                            <div class="validator-card__title mb-1">
-                              {{ entry.name }}
-                            </div>
+                            <div class="validator-card__title mb-1">{{ entry.name }}</div>
                             {% comment %}
                             <div class="validator-card__subtitle text-uppercase">
                               {{ entry.subtitle }}
                             </div>
                             {% endcomment %}
                             {% if entry.short_description %}
-                              <p class="validator-card__description small mb-0 mt-2">
-                                {{ entry.short_description }}
-                              </p>
+                              <p class="validator-card__description small mb-0 mt-2">{{ entry.short_description }}</p>
                             {% endif %}
                             {% if entry.disabled and entry.disabled_reason %}
-                              <p class="text-danger small mb-0 mt-2">
-                                {{ entry.disabled_reason }}
-                              </p>
+                              <p class="text-danger small mb-0 mt-2">{{ entry.disabled_reason }}</p>
                             {% endif %}
                           </label>
                         </div>
@@ -155,12 +140,8 @@
           </div>
         </div>
         <div class="card-footer bg-body-tertiary d-flex justify-content-end gap-2">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-            {% trans "Cancel" %}
-          </button>
-          <button type="submit" class="btn btn-secondary">
-            {% trans "Continue" %}
-          </button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+          <button type="submit" class="btn btn-secondary">{% trans "Continue" %}</button>
         </div>
       </div>
     </form>

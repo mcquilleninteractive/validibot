@@ -11,22 +11,12 @@ VALUE — they are the one namespace whose values are known at authoring time
     <table class="table table-hover align-middle mb-0" style="min-width: 580px">
       <thead>
         <tr>
-          <th class="text-nowrap">
-            {% trans "Constant" %}
-          </th>
-          <th class="text-nowrap">
-            {% trans "Type" %}
-          </th>
-          <th class="text-nowrap">
-            {% trans "Value" %}
-          </th>
-          <th class="text-nowrap">
-            {% trans "Description" %}
-          </th>
+          <th class="text-nowrap">{% trans "Constant" %}</th>
+          <th class="text-nowrap">{% trans "Type" %}</th>
+          <th class="text-nowrap">{% trans "Value" %}</th>
+          <th class="text-nowrap">{% trans "Description" %}</th>
           {% if can_manage_workflow %}
-            <th class="text-end text-nowrap">
-              {% trans "Actions" %}
-            </th>
+            <th class="text-end text-nowrap">{% trans "Actions" %}</th>
           {% endif %}
         </tr>
       </thead>
@@ -82,9 +72,7 @@ VALUE — they are the one namespace whose values are known at authoring time
   </div>
 {% else %}
   <div class="text-center py-5">
-    <p class="text-muted mb-2">
-      {% trans "No constants have been defined yet." %}
-    </p>
+    <p class="text-muted mb-2">{% trans "No constants have been defined yet." %}</p>
     <p class="text-muted small mb-3">
       {% trans "Constants are fixed values you name once and reference as c.name in assertions — e.g. an agreed price or an allowed-currency list." %}
     </p>

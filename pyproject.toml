@@ -29,7 +29,7 @@ exclude = [
 name = "validibot"
 version = "0.16.4"
 description = "Open-source data validation platform"
-requires-python = ">=3.13"
+requires-python = ">=3.14"
 license = { text = "AGPL-3.0-only" }
 authors = [
   { name = "Daniel McQuillen", email = "daniel@mcquilleninteractive.com" },
@@ -42,7 +42,7 @@ classifiers = [
   "License :: OSI Approved :: GNU Affero General Public License v3",
   "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
 ]
 keywords = ["validibot", "validation", "django", "data-validation"]
 
@@ -190,7 +190,7 @@ dependencies = [
 
 [project.optional-dependencies]
 cloud = [
-  "stripe==16.0.0",
+  "stripe==17.1.0",
 ]
 # Docker SDK for the Docker-based validator runner (VALIDATOR_RUNNER=docker).
 # Not needed for Cloud Run deployments. Reduces attack surface when omitted.
@@ -218,7 +218,7 @@ filterwarnings = [
   "error",
   # WhiteNoise warns when staticfiles/ doesn't exist (harmless in tests)
   "ignore:No directory at.*staticfiles:UserWarning",
-  # psycopg3 may leave sockets unclosed between tests (Python 3.13 strict mode)
+  # psycopg3 may leave sockets unclosed between tests (Python 3.13+ strict mode)
   "ignore::ResourceWarning",
 ]
 
@@ -241,7 +241,7 @@ plugins = ["django_coverage_plugin"]
 
 # ==== mypy ====
 [tool.mypy]
-python_version = "3.13"
+python_version = "3.14"
 check_untyped_defs = true
 ignore_missing_imports = true
 warn_unused_ignores = true
@@ -271,12 +271,12 @@ max_blank_lines = 2
 # H025: False positives on Django template tag nesting
 # H037: False positives on Django template tag attributes (e.g., pk=obj.pk)
 # H020: Empty tag pairs (used for spacing/icons in Bootstrap)
-ignore = "H006,H030,H031,T002,H021,H025,H037,H020"
+ignore = "H006,H030,T002,H021,H025,H037,H020"
 # Exclude widget templates where djlint's reformatter breaks the
 # attribute rendering loop (splits {{ name }}="{{ value }}" across
 # lines, producing invalid HTML attributes).
 extend_exclude = "users/widgets"
-include = "H017,H035"
+include = "H017"
 indent = 2
 max_line_length = 119
 profile = "django"
@@ -288,6 +288,12 @@ indent_size = 2
 indent_size = 2
 
 [tool.ruff]
+# Deliberately one minor version behind requires-python. ruff's target controls
+# the syntax its fixes and formatter emit, not the runtime: with py314 the
+# formatter rewrites every ``except (A, B):`` into the PEP 758 form
+# ``except A, B:``, which reads like Python 2's "catch A and bind it to B".
+# Staying on py313 keeps that style out of the codebase; the code still runs
+# unchanged on 3.14.
 target-version = "py313"
 # Exclude a variety of commonly ignored directories.
 extend-exclude = ["*/migrations/*.py", "staticfiles/*", "scripts/*", "deploy/self-hosted/scripts/*", "tests/assets/*"]

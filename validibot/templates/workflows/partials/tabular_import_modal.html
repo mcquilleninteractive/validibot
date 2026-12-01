@@ -27,9 +27,7 @@ Screen switching, Back, and Apply-close are wired in tabular_step_settings.html.
       <div data-modal-screen="input">
         <div class="modal-header">
           <div>
-            <h2 class="modal-title h5 mb-0" id="tabularImportModalLabel">
-              {% trans "Import Table Schema" %}
-            </h2>
+            <h2 class="modal-title h5 mb-0" id="tabularImportModalLabel">{% trans "Import Table Schema" %}</h2>
             <p class="text-muted small mb-0">
               {% trans "Paste a Frictionless Table Schema descriptor, or upload one as JSON." %}
             </p>
@@ -37,8 +35,7 @@ Screen switching, Back, and Apply-close are wired in tabular_step_settings.html.
           <button type="button"
                   class="btn-close"
                   data-bs-dismiss="modal"
-                  aria-label="{% trans 'Close' %}">
-          </button>
+                  aria-label="{% trans 'Close' %}"></button>
         </div>
         <div class="modal-body">
           <label class="form-label" for="id_table_schema">{% trans "Descriptor JSON" %}</label>
@@ -56,16 +53,11 @@ Screen switching, Back, and Apply-close are wired in tabular_step_settings.html.
                    class="form-control"
                    accept=".json,application/json" />
           </div>
-          <p class="form-text">
-            {% trans "Your current columns are kept until you apply the proposal." %}
-          </p>
-          <div id="tabular-import-input-error">
-          </div>
+          <p class="form-text">{% trans "Your current columns are kept until you apply the proposal." %}</p>
+          <div id="tabular-import-input-error"></div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-            {% trans "Cancel" %}
-          </button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
           <button type="button"
                   class="btn btn-primary"
                   data-tabular-modal-submit
@@ -90,16 +82,13 @@ Screen switching, Back, and Apply-close are wired in tabular_step_settings.html.
           <button type="button"
                   class="btn-close"
                   data-bs-dismiss="modal"
-                  aria-label="{% trans 'Close' %}">
-          </button>
+                  aria-label="{% trans 'Close' %}"></button>
         </div>
         <div class="modal-body" id="tabular-import-review-body">
           {% comment %}Populated by the import endpoint.{% endcomment %}
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-            {% trans "Cancel" %}
-          </button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
           <button type="button" class="btn btn-secondary" data-tabular-modal-back>
             <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>{% trans "Back" %}
           </button>

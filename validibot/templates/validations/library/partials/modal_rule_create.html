@@ -8,14 +8,11 @@
   <div class="modal-dialog modal-xl modal-dialog-scrollable">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="modalRuleCreateLabel">
-          {% trans "Add default assertion" %}
-        </h5>
+        <h5 class="modal-title" id="modalRuleCreateLabel">{% trans "Add default assertion" %}</h5>
         <button type="button"
                 class="btn-close"
                 data-bs-dismiss="modal"
-                aria-label="{% trans 'Close' %}">
-        </button>
+                aria-label="{% trans 'Close' %}"></button>
       </div>
       <form hx-post="{% org_url 'validations:validator_rule_create' pk=validator.id %}"
             hx-target="#modal-rule-create"
@@ -31,9 +28,7 @@
                   data-bs-dismiss="modal">
             {% trans "Cancel" %}
           </button>
-          <button type="submit" class="btn btn-primary action-button">
-            {% trans "Save default assertion" %}
-          </button>
+          <button type="submit" class="btn btn-primary action-button">{% trans "Save default assertion" %}</button>
         </div>
       </form>
     </div>

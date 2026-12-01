@@ -40,24 +40,12 @@ nothing useful to compare against.
         <table class="table table-sm align-middle mb-0 workflow-version-history-table">
           <thead class="text-muted small">
             <tr>
-              <th scope="col" class="text-nowrap" style="min-width: 8rem;">
-                {% trans "Version" %}
-              </th>
-              <th scope="col" class="text-end">
-                {% trans "Runs" %}
-              </th>
-              <th scope="col">
-                {% trans "Editing policy" %}
-              </th>
-              <th scope="col">
-                {% trans "Status" %}
-              </th>
-              <th scope="col">
-                {% trans "Created" %}
-              </th>
-              <th scope="col" class="text-end">
-                {% trans "Modified" %}
-              </th>
+              <th scope="col" class="text-nowrap" style="min-width: 8rem;">{% trans "Version" %}</th>
+              <th scope="col" class="text-end">{% trans "Runs" %}</th>
+              <th scope="col">{% trans "Editing policy" %}</th>
+              <th scope="col">{% trans "Status" %}</th>
+              <th scope="col">{% trans "Created" %}</th>
+              <th scope="col" class="text-end">{% trans "Modified" %}</th>
             </tr>
           </thead>
           <tbody>
@@ -76,9 +64,7 @@ nothing useful to compare against.
                     <span class="badge text-bg-success ms-1">{% trans "latest" %}</span>
                   {% endif %}
                 </td>
-                <td class="text-end font-monospace small">
-                  {{ option.run_count }}
-                </td>
+                <td class="text-end font-monospace small">{{ option.run_count }}</td>
                 <td>
                   <span class="text-muted small">{{ option.history_policy }}</span>
                 </td>
@@ -101,12 +87,8 @@ nothing useful to compare against.
                     </span>
                   {% endif %}
                 </td>
-                <td class="text-muted small">
-                  {{ option.created|date:"SHORT_DATE_FORMAT" }}
-                </td>
-                <td class="text-end text-muted small">
-                  {{ option.modified|date:"SHORT_DATE_FORMAT" }}
-                </td>
+                <td class="text-muted small">{{ option.created|date:"SHORT_DATE_FORMAT" }}</td>
+                <td class="text-end text-muted small">{{ option.modified|date:"SHORT_DATE_FORMAT" }}</td>
               </tr>
             {% endfor %}
           </tbody>

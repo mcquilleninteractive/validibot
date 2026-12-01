@@ -47,9 +47,7 @@
                   <span class="fs-1 fw-semibold text-primary">{{ object.name|default:object.username|first|upper }}</span>
                 {% endif %}
               </div>
-              <h2 class="h3 mb-1">
-                {{ object.name|default:object.username }}
-              </h2>
+              <h2 class="h3 mb-1">{{ object.name|default:object.username }}</h2>
               {% if object.job_title or object.company %}
                 <p class="text-muted mb-0">
                   {{ object.job_title }}
@@ -60,39 +58,27 @@
                 </p>
               {% endif %}
               {% if object.location %}
-                <p class="text-muted mb-0">
-                  {{ object.location }}
-                </p>
+                <p class="text-muted mb-0">{{ object.location }}</p>
               {% endif %}
             </div>
             {% if object.bio %}
               <div class="mb-4">
-                <h3 class="h6 text-uppercase text-muted fw-semibold mb-2">
-                  {% trans "About" %}
-                </h3>
-                <p class="mb-0">
-                  {{ object.bio }}
-                </p>
+                <h3 class="h6 text-uppercase text-muted fw-semibold mb-2">{% trans "About" %}</h3>
+                <p class="mb-0">{{ object.bio }}</p>
               </div>
             {% endif %}
             <div class="border rounded-3 p-3 bg-light-subtle">
               <dl class="row mb-0 small text-muted">
-                <dt class="col-4">
-                  {% trans "Username" %}
-                </dt>
+                <dt class="col-4">{% trans "Username" %}</dt>
                 <dd class="col-8 text-body">
                   {{ object.username }}
                 </dd>
-                <dt class="col-4">
-                  {% trans "Email" %}
-                </dt>
+                <dt class="col-4">{% trans "Email" %}</dt>
                 <dd class="col-8 text-body">
                   {{ object.email }}
                 </dd>
                 {% if object.timezone %}
-                  <dt class="col-4">
-                    {% trans "Timezone" %}
-                  </dt>
+                  <dt class="col-4">{% trans "Timezone" %}</dt>
                   <dd class="col-8 text-body">
                     {{ object.timezone }}
                   </dd>

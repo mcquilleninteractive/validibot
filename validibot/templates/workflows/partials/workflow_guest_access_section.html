@@ -9,9 +9,7 @@
   </div>
   <div class="card-body">
     {% if access_grants %}
-      <p class="text-muted small mb-3">
-        {% trans "People with access to this workflow:" %}
-      </p>
+      <p class="text-muted small mb-3">{% trans "People with access to this workflow:" %}</p>
       <div class="list-group mb-3">
         {% for grant in access_grants %}
           <div class="list-group-item d-flex justify-content-between align-items-center">
@@ -42,9 +40,7 @@
         {% endfor %}
       </div>
     {% else %}
-      <p class="text-muted mb-3">
-        {% trans "No guests have been granted access to this workflow yet." %}
-      </p>
+      <p class="text-muted mb-3">{% trans "No guests have been granted access to this workflow yet." %}</p>
     {% endif %}
     {# Pending Invitations #}
     {% if pending_invites %}

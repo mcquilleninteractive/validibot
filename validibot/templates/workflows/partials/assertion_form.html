@@ -9,14 +9,11 @@
       hx-indicator="#assertion-form-request-indicator"
       data-sv-assertion-form="1">
   <div class="modal-header">
-    <h5 class="modal-title">
-      {{ modal_title }}
-    </h5>
+    <h5 class="modal-title">{{ modal_title }}</h5>
     <button type="button"
             class="btn-close"
             data-bs-dismiss="modal"
-            aria-label="Close">
-    </button>
+            aria-label="Close"></button>
   </div>
   <div class="modal-body">
     {% csrf_token %}
@@ -45,20 +42,14 @@
     {% endcomment %}
     {% if form.errors %}
       <div class="alert alert-danger" role="alert" aria-live="assertive">
-        <h2 class="h6">
-          {% trans "We found a few issues:" %}
-        </h2>
+        <h2 class="h6">{% trans "We found a few issues:" %}</h2>
         <ul class="mb-0 ps-3">
           {% for error in form.non_field_errors %}
-            <li>
-              {{ error }}
-            </li>
+            <li>{{ error }}</li>
           {% endfor %}
           {% for field in form %}
             {% for error in field.errors %}
-              <li>
-                {{ error }}
-              </li>
+              <li>{{ error }}</li>
             {% endfor %}
           {% endfor %}
         </ul>
@@ -70,8 +61,7 @@
     {% endif %}
     <datalist id="{{ target_slug_datalist_id }}">
       {% for value, label in catalog_choices %}
-        <option value="{{ value }}" label="{{ label }}">
-        </option>
+        <option value="{{ value }}" label="{{ label }}"></option>
       {% endfor %}
     </datalist>
   </div>
@@ -88,8 +78,6 @@
             data-bs-dismiss="modal">
       {% trans "Cancel" %}
     </button>
-    <button type="submit" class="btn btn-primary action-button">
-      {{ submit_label }}
-    </button>
+    <button type="submit" class="btn btn-primary action-button">{{ submit_label }}</button>
   </div>
 </form>

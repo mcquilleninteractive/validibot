@@ -26,8 +26,7 @@ Expected context:
         <button type="button"
                 class="btn-close"
                 data-bs-dismiss="modal"
-                aria-label="{% trans 'Close' %}">
-        </button>
+                aria-label="{% trans 'Close' %}"></button>
       </div>
       <form hx-post="{% org_url 'validations:resource_file_update' pk=validator.pk rf_pk=resource_file_id %}"
             hx-swap="outerHTML"
@@ -35,9 +34,7 @@ Expected context:
         <div class="modal-body overflow-auto">
           {% csrf_token %}
           {% if form.non_field_errors %}
-            <div class="alert alert-danger">
-              {{ form.non_field_errors }}
-            </div>
+            <div class="alert alert-danger">{{ form.non_field_errors }}</div>
           {% endif %}
           {{ form|crispy }}
         </div>
@@ -47,9 +44,7 @@ Expected context:
                   data-bs-dismiss="modal">
             {% trans "Cancel" %}
           </button>
-          <button type="submit" class="btn btn-primary action-button">
-            {% trans "Save" %}
-          </button>
+          <button type="submit" class="btn btn-primary action-button">{% trans "Save" %}</button>
         </div>
       </form>
     </div>

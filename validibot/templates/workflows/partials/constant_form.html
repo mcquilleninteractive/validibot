@@ -6,14 +6,11 @@
       hx-swap="innerHTML"
       hx-disabled-elt="find button[type='submit']">
   <div class="modal-header">
-    <h5 class="modal-title">
-      {{ modal_title }}
-    </h5>
+    <h5 class="modal-title">{{ modal_title }}</h5>
     <button type="button"
             class="btn-close"
             data-bs-dismiss="modal"
-            aria-label="Close">
-    </button>
+            aria-label="Close"></button>
   </div>
   <div class="modal-body">
     {% csrf_token %}
@@ -26,8 +23,6 @@
             data-bs-dismiss="modal">
       {% trans "Cancel" %}
     </button>
-    <button type="submit" class="btn btn-primary action-button">
-      {{ submit_label }}
-    </button>
+    <button type="submit" class="btn btn-primary action-button">{{ submit_label }}</button>
   </div>
 </form>

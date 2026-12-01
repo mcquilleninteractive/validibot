@@ -47,9 +47,7 @@
                role="alert">
             <i class="bi-files fs-4 flex-shrink-0"></i>
             <div>
-              <p class="mb-2 fw-semibold">
-                {% trans "This edit needs a new workflow version." %}
-              </p>
+              <p class="mb-2 fw-semibold">{% trans "This edit needs a new workflow version." %}</p>
               <p class="mb-0">
                 {% trans "Create a new editable version and apply these settings there. Existing runs stay attached to the current version." %}
               </p>
@@ -60,13 +58,9 @@
         {% if schema_requirement_rows %}
           <div class="card app-card mt-4">
             <div class="card-header">
-              <div class="card-title">
-                {% trans "Input requirements preview" %}
-              </div>
+              <div class="card-title">{% trans "Input requirements preview" %}</div>
             </div>
-            <div class="card-body">
-              {% include "workflows/partials/schema_requirements_table.html" %}
-            </div>
+            <div class="card-body">{% include "workflows/partials/schema_requirements_table.html" %}</div>
           </div>
         {% endif %}
       </div>
