@@ -13,6 +13,7 @@ import time
 from http import HTTPStatus
 from urllib.parse import urlencode
 
+from allauth.account.internal.userkit import user_id_to_str
 from allauth.mfa.models import Authenticator
 from django.contrib.auth import REDIRECT_FIELD_NAME
 from django.test import TestCase
@@ -55,6 +56,13 @@ class AdminMFAEnforcementTests(TestCase):
                 "type": authenticator.type,
             },
         ]
+        # allauth cross-checks the recorded methods against a companion session
+        # key holding the owning user id; get_authentication_records() returns
+        # nothing unless the two agree. allauth's own record_authentication()
+        # writes both keys together, so faithful test evidence must set this one
+        # too — otherwise the middleware sees an empty record set and bounces a
+        # genuinely MFA-proven session.
+        session["account_authentication_methods_user"] = user_id_to_str(self.user)
         session.save()
 
     def test_unenrolled_staff_is_sent_to_mfa_setup(self) -> None:

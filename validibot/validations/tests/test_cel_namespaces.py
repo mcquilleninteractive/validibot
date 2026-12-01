@@ -28,7 +28,7 @@ isolation.
 
 from __future__ import annotations
 
-import datetime
+import datetime as dt
 
 import pytest
 from django.core.exceptions import ValidationError
@@ -216,7 +216,7 @@ class _FakeSubmission:
     file_type = "ttl"
     size_bytes = 2048
     metadata = {"deliverable": "handover", "phase 2": "wip"}
-    created = datetime.datetime(2026, 6, 3, 12, 0, 0, tzinfo=datetime.UTC)
+    created = dt.datetime(2026, 6, 3, 12, 0, 0, tzinfo=dt.UTC)
 
 
 _UNSET = object()
@@ -316,7 +316,7 @@ def test_submission_uploaded_at_is_a_cel_timestamp(submission_context):
     supports ``duration`` arithmetic. We pin ``now()`` to keep the run
     deterministic, exactly as a real evaluation does.
     """
-    pinned_now = datetime.datetime(2026, 6, 4, 12, 0, 0, tzinfo=datetime.UTC)
+    pinned_now = dt.datetime(2026, 6, 4, 12, 0, 0, tzinfo=dt.UTC)
     # Uploaded 2026-06-03; "within 30 days" of the pinned now must hold.
     result = evaluate_cel_expression(
         expression='now() - submission.uploaded_at < duration("720h")',

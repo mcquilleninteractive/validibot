@@ -112,7 +112,7 @@ class AdminMFAMiddleware(MiddlewareMixin):
         )
         return any(
             record.get("method") == "mfa" and record.get("id") in authenticator_ids
-            for record in get_authentication_records(request)
+            for record in get_authentication_records(request, request.user)
         )
 
     @staticmethod

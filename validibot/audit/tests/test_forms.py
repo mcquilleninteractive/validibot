@@ -179,11 +179,11 @@ class AuditLogFilterFormPredicateTests(TestCase):
         # brittleness — ``date.today()`` + ``timedelta(hours=-2)`` can
         # straddle midnight in the server's timezone depending on when
         # the test runs, producing intermittent failures.
-        import datetime as _dt
+        import datetime as dt
 
         tz = timezone.get_current_timezone()
-        target_day = _dt.date(2026, 3, 15)
-        day_before = _dt.date(2026, 3, 14)
+        target_day = dt.date(2026, 3, 15)
+        day_before = dt.date(2026, 3, 14)
 
         # Noon of the target day is inside [start-of-day, end-of-day]
         # for any timezone, so this entry always lands inside the
@@ -191,7 +191,7 @@ class AuditLogFilterFormPredicateTests(TestCase):
         in_range = _make_entry(org=self.org, actor_email="in@example.com")
         AuditLogEntry.objects.filter(pk=in_range.pk).update(
             occurred_at=timezone.make_aware(
-                _dt.datetime.combine(target_day, _dt.time(12, 0)),
+                dt.datetime.combine(target_day, dt.time(12, 0)),
                 tz,
             ),
         )
@@ -200,7 +200,7 @@ class AuditLogFilterFormPredicateTests(TestCase):
         out_of_range = _make_entry(org=self.org, actor_email="out@example.com")
         AuditLogEntry.objects.filter(pk=out_of_range.pk).update(
             occurred_at=timezone.make_aware(
-                _dt.datetime.combine(day_before, _dt.time(23, 0)),
+                dt.datetime.combine(day_before, dt.time(23, 0)),
                 tz,
             ),
         )

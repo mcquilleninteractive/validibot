@@ -44,6 +44,8 @@ FROM scratch AS extras
 # Base image pinned by digest (OSSF Scorecard Pinned-Dependencies); Dependabot's
 # docker ecosystem bumps the digest+tag together so patches still flow.
 FROM ghcr.io/astral-sh/uv:python3.13-bookworm-slim@sha256:531f855bda2c73cd6ef67d56b733b357cea384185b3022bd09f05e002cd144ca AS builder
+COPY --from=ghcr.io/astral-sh/uv:0.13.5@sha256:32a7bb39b496babbd997b0a39a4d66c126bdaf5661b302bf6f06abda8deca6ff /uv /uvx /usr/local/bin/
+RUN python -m pip install --no-cache-dir --no-deps "pip @ https://files.pythonhosted.org/packages/3f/06/3e4420302363fbb71be3c7f35ce042f54bfca330e3e66b3a2e3c4cca579f/pip-26.2.2-py3-none-any.whl#sha256=fd7f4dfa8190e014013b9f08f3e973f4e4c26ffd179a204895533a7254813a70"
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     UV_COMPILE_BYTECODE=1 \
@@ -76,6 +78,7 @@ WORKDIR ${APP_HOME}
 #   gettext:        Django translation compilation (compilemessages)
 #   git:            Needed for django-celery-beat installed from Git
 RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
     build-essential \
     libpq-dev \
     gettext \
@@ -144,6 +147,7 @@ RUN set -e; \
 # Runtime base pinned by digest (OSSF Scorecard Pinned-Dependencies); kept fresh
 # by Dependabot's docker ecosystem updates.
 FROM python:3.13-slim-bookworm@sha256:2325bb286ec344af3e5898cc224b5844e2707ac6e26b1632516fd3edc84a5e26
+RUN python -m pip install --no-cache-dir --no-deps "pip @ https://files.pythonhosted.org/packages/3f/06/3e4420302363fbb71be3c7f35ce042f54bfca330e3e66b3a2e3c4cca579f/pip-26.2.2-py3-none-any.whl#sha256=fd7f4dfa8190e014013b9f08f3e973f4e4c26ffd179a204895533a7254813a70"
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
@@ -184,6 +188,7 @@ RUN addgroup --system django \
 #                      the ``zstd`` binary externally; without it the
 #                      backup/restore recipes fail at the tar step.
 RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
     libpq5 \
     postgresql-client \
     curl \

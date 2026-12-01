@@ -105,9 +105,7 @@ from validibot.core.tasks.registry import get_enabled_admin_tasks
 from validibot.core.tasks.registry import register_scheduled_admin_task
 from validibot.core.tasks.scheduled_tasks import cleanup_callback_receipts  # noqa: F401
 from validibot.core.tasks.scheduled_tasks import cleanup_idempotency_keys  # noqa: F401
-from validibot.core.tasks.scheduled_tasks import (  # noqa: F401
-    cleanup_orphaned_containers,
-)
+from validibot.core.tasks.scheduled_tasks import cleanup_orphaned_containers  # noqa: F401
 from validibot.core.tasks.scheduled_tasks import cleanup_stuck_runs  # noqa: F401
 from validibot.core.tasks.scheduled_tasks import clear_sessions  # noqa: F401
 from validibot.core.tasks.scheduled_tasks import process_purge_retries  # noqa: F401
@@ -116,9 +114,7 @@ from validibot.core.tasks.scheduled_tasks import purge_expired_submissions  # no
 from validibot.core.tasks.task_dispatch import enqueue_validation_run
 
 # Validation execution task (dispatched by CeleryDispatcher)
-from validibot.core.tasks.validation_tasks import (  # noqa: F401
-    execute_validation_run_task,
-)
+from validibot.core.tasks.validation_tasks import execute_validation_run_task  # noqa: F401
 
 __all__ = [
     "Backend",

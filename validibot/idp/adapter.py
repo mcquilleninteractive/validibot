@@ -20,6 +20,7 @@ if TYPE_CHECKING:
 
     from allauth.idp.oidc.models import Client as OIDCClient
     from django.contrib.auth.base_user import AbstractBaseUser
+    from django.utils.functional import Promise
 
 _SERVER_ENDPOINT_KEYS = (
     "authorization_endpoint",
@@ -46,10 +47,21 @@ class ValidibotOIDCAdapter(DefaultOIDCAdapter):
     audience value via its own settings.
     """
 
-    scope_display = {
-        **DefaultOIDCAdapter.scope_display,
-        MCP_OIDC_SCOPE: _("Use Validibot workflows through the MCP server"),
-    }
+    def get_scope_choices(self) -> list[tuple[str, str | Promise]]:
+        """Advertise the MCP scope alongside allauth's built-in scopes.
+
+        django-allauth deprecated overriding the ``scope_display`` class
+        attribute and now derives the supported-scope set, the discovery
+        document's ``scopes_supported``, and the consent screen's labels from
+        this method. Appending the MCP scope to the base choices keeps it
+        advertised, accepted during authorization, and labeled for consent
+        exactly as the old ``scope_display`` mapping did.
+        """
+
+        return [
+            *super().get_scope_choices(),
+            (MCP_OIDC_SCOPE, _("Use Validibot workflows through the MCP server")),
+        ]
 
     def get_issuer(self) -> str:
         """Return the canonical issuer URL for this deployment.
